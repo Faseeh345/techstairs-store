@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.prose-policy h2 {
+  @apply mt-10 mb-3 font-display text-xl font-bold text-slate-950;
+}
+
+.prose-policy h3 {
+  @apply mt-6 mb-2 font-semibold text-slate-900;
+}
+
+.prose-policy p,
+.prose-policy li {
+  @apply text-[15px] leading-7 text-slate-700;
+}
+
+.prose-policy ul {
+  @apply my-3 list-disc space-y-1 pl-5;
+}
+
+.prose-policy ol {
+  @apply my-3 list-decimal space-y-1 pl-5;
+}
+
+.prose-policy a {
+  @apply font-medium text-emerald-700 underline underline-offset-2;
+}

@@ -1,0 +1,19 @@
+model,brand,category,storage,color,condition,battery_health,price,stock,image_url
+"Apple MacBook Pro 14 M3",Apple,Laptops,512GB,Space Grey,Pristine,97,1149.00,4,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-space-grey.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,512GB,Space Grey,Good,91,1029.00,6,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-space-grey.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,512GB,Space Grey,Fair,86,929.00,3,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-space-grey.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,512GB,Silver,Pristine,96,1149.00,2,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-silver.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,512GB,Silver,Good,90,1029.00,5,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-silver.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,1TB,Space Grey,Pristine,98,1309.00,0,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-space-grey.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,1TB,Space Grey,Good,92,1179.00,3,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-space-grey.jpg
+"Apple MacBook Pro 14 M3",Apple,Laptops,1TB,Silver,Good,89,1179.00,1,https://api.techstairs.co.uk/wp-content/uploads/inventory/macbook-pro-14-m3-silver.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,256GB,Deep Black,Pristine,95,849.00,5,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,256GB,Deep Black,Good,89,759.00,8,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,256GB,Deep Black,Fair,83,689.00,4,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,512GB,Deep Black,Pristine,96,919.00,3,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,512GB,Deep Black,Good,90,829.00,6,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Lenovo ThinkPad X1 Carbon Gen 11",Lenovo,Laptops,1TB,Deep Black,Good,91,899.00,2,https://api.techstairs.co.uk/wp-content/uploads/inventory/thinkpad-x1-carbon-gen-11.jpg
+"Apple iPhone 15 Pro",Apple,Smartphones,128GB,Natural Titanium,Pristine,98,629.00,7,https://api.techstairs.co.uk/wp-content/uploads/inventory/iphone-15-pro-natural-titanium.jpg
+"Apple iPhone 15 Pro",Apple,Smartphones,128GB,Natural Titanium,Good,91,569.00,9,https://api.techstairs.co.uk/wp-content/uploads/inventory/iphone-15-pro-natural-titanium.jpg
+"Apple iPhone 15 Pro",Apple,Smartphones,256GB,Black Titanium,Pristine,97,709.00,4,https://api.techstairs.co.uk/wp-content/uploads/inventory/iphone-15-pro-black-titanium.jpg
+"Apple iPhone 15 Pro",Apple,Smartphones,256GB,Black Titanium,Fair,84,579.00,2,https://api.techstairs.co.uk/wp-content/uploads/inventory/iphone-15-pro-black-titanium.jpg
