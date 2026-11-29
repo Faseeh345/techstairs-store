@@ -174,8 +174,7 @@ export function CheckoutClient({ publishableKey }: { publishableKey: string | nu
                 <AlertTriangle className="size-5 shrink-0" aria-hidden />
                 <span>
                   Online payments aren&apos;t switched on yet.{" "}
-                  {data.message ??
-                    (publishableKey ? "" : "Add NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY and STRIPE_SECRET_KEY to enable card, Apple Pay and Google Pay.")}
+                  {data.message ?? "Add NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY to enable card, Apple Pay and Google Pay."}
                 </span>
               </p>
               <button

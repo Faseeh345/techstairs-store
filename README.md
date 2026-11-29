@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechStairs storefront
 
-## Getting Started
+Next.js (App Router, Cache Components) storefront for [techstairs.co.uk](https://techstairs.co.uk), backed by headless WooCommerce at `https://api.techstairs.co.uk`.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local   # fill in real keys
+npm install
+npm run dev                        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With empty or placeholder keys the site runs on a built-in demo catalogue (`src/lib/demo-data.ts`) and checkout shows a "payments not configured" notice instead of the Stripe Payment Element.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Used for |
+| --- | --- |
+| `WC_STORE_URL`, `WC_CONSUMER_KEY`, `WC_CONSUMER_SECRET` | Catalogue, server-side pricing, order creation, upload script |
+| `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Payment Element (GBP, automatic payment methods) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | SEO copy in the upload script (default `claude-sonnet-4-5`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs and JSON-LD |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it fits together
 
-## Learn More
+- `src/lib/woocommerce.ts` – typed WooCommerce helpers. `getCatalog()` is cached (`'use cache'`, `cacheLife('minutes')`, tag `catalog`) and falls back to demo data on missing keys or API errors. `priceCartLines()` re-prices every basket line live, uncached.
+- `src/app/product/[slug]` – variant selector (Storage / Colour / Condition) with client-side price, stock, battery and SKU updates, plus Product JSON-LD with an `AggregateOffer` per variation.
+- Cart – `src/components/cart/*`, persisted to `localStorage` via `useSyncExternalStore`.
+- Checkout – `POST /api/create-payment-intent` computes the amount server-side and stores the cart in PaymentIntent metadata. After confirmation the success page calls `POST /api/orders`, which re-verifies the PaymentIntent with Stripe and creates the WooCommerce order (`set_paid: true`, `transaction_id` = PaymentIntent ID). The order ID is written back to PaymentIntent metadata so retries don't duplicate orders.
 
-To learn more about Next.js, take a look at the following resources:
+## Uploading inventory
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx tsx scripts/upload-products.ts --dry-run      # preview, no writes
+npx tsx scripts/upload-products.ts                # create/update in WooCommerce
+npx tsx scripts/upload-products.ts --only macbook --no-ai
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`scripts/inventory.csv` columns: `model,brand,category,storage,color,condition,battery_health,price,stock,image_url`. Rows are grouped by `model` into one variable product (matched by SKU `TS-<MODEL>` then slug); variations are matched by SKU. Unreachable image URLs are skipped rather than failing the product.
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build && npm run lint
+```

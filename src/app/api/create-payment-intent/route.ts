@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       ...summary,
       clientSecret: null,
       paymentsEnabled: false,
-      message: "Online payments are not configured yet (missing STRIPE_SECRET_KEY).",
+      message: "Add STRIPE_SECRET_KEY and NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY to enable card, Apple Pay and Google Pay.",
     });
   }
 
