@@ -2,9 +2,8 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
+  cacheComponents: false,
   devIndicators: false,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

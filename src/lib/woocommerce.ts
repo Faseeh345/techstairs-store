@@ -1,6 +1,6 @@
 import "server-only";
 import WooCommerceRestApi from "@woocommerce/woocommerce-rest-api";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { DEMO_CATALOG } from "./demo-data";
 import { getWooConfig } from "./env";
 import { stripTags } from "./format";
@@ -321,12 +321,11 @@ export async function loadCatalog(): Promise<Catalog> {
   }
 }
 
-export async function getCatalog(): Promise<Catalog> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
-  return loadCatalog();
-}
+export const getCatalog = unstable_cache(
+  async (): Promise<Catalog> => loadCatalog(),
+  ["catalog"],
+  { revalidate: 60, tags: ["catalog"] },
+);
 
 export async function getCategories() {
   return (await getCatalog()).categories;
