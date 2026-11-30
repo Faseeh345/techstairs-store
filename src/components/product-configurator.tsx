@@ -127,7 +127,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           </span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 font-medium text-emerald-900 ring-1 ring-emerald-200">
+          <div className="flex items-center gap-2 rounded-xl bg-brand-50 p-3 font-medium text-brand-900 ring-1 ring-brand-200">
             <RotateCcw className="size-5 shrink-0" aria-hidden /> 90-day free returns
           </div>
           <div className="flex items-center gap-2 rounded-xl bg-blue-50 p-3 font-medium text-blue-900 ring-1 ring-blue-200">
@@ -154,7 +154,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <span className="pb-1 text-sm text-slate-400 line-through">{formatGBP(variation.compareAtPrice)} new</span>
             )}
             {saving > 0 && (
-              <span className="mb-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+              <span className="mb-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-bold text-brand-800">
                 Save {formatGBP(saving, { whole: true })}
               </span>
             )}
@@ -170,8 +170,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 </>
               ) : variation.inStock ? (
                 <>
-                  <PackageCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden />
-                  <span className="font-medium text-emerald-800">
+                  <PackageCheck className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
+                  <span className="font-medium text-brand-800">
                     {lowStock ? `In stock – only ${variation.stockQuantity} left` : "In stock"} · dispatched next working day
                   </span>
                 </>
@@ -230,7 +230,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                     data-option={`${key}:${value}`}
                     className={`relative flex flex-col items-start rounded-xl border-2 px-3 py-2.5 text-left transition ${
                       selected
-                        ? "border-emerald-600 bg-emerald-50/60 ring-2 ring-emerald-600/10"
+                        ? "border-brand-600 bg-brand-50/60 ring-2 ring-brand-600/10"
                         : "border-slate-200 bg-white hover:border-slate-400"
                     } ${status === "unavailable" && !selected ? "opacity-55" : ""}`}
                   >
@@ -256,7 +256,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                           : "Unavailable"}
                     </span>
                     {selected && (
-                      <Check className="absolute right-2 top-2 size-4 text-emerald-600" aria-hidden />
+                      <Check className="absolute right-2 top-2 size-4 text-brand-600" aria-hidden />
                     )}
                   </button>
                 );
@@ -275,7 +275,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             type="button"
             onClick={addToBasket}
             disabled={!variation?.inStock}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
           >
             <ShoppingBag className="size-5" aria-hidden />
             {variation?.inStock ? "Add to basket" : "Unavailable"}
@@ -307,7 +307,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           type="button"
           onClick={addToBasket}
           disabled={!variation?.inStock}
-          className="flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white disabled:bg-slate-300"
+          className="flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white disabled:bg-slate-300"
         >
           <ShoppingBag className="size-4" aria-hidden />
           {variation?.inStock ? "Add to basket" : "Unavailable"}

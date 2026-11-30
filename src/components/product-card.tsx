@@ -20,7 +20,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg hover:shadow-slate-200/70"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg hover:shadow-slate-200/70"
     >
       <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-b from-slate-50 to-slate-100/60 p-6">
         <ProductMedia
@@ -33,7 +33,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         />
         {saving !== null && saving > 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
             Save {saving}%
           </span>
         )}
@@ -45,7 +45,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">{product.brand}</span>
-        <h3 className="font-display text-base font-bold leading-snug text-slate-950 group-hover:text-emerald-700">
+        <h3 className="font-display text-base font-bold leading-snug text-slate-950 group-hover:text-brand-700">
           {product.name}
         </h3>
         <p className="line-clamp-2 text-sm text-slate-500">{product.highlights[0] ?? product.shortDescription}</p>

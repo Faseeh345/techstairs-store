@@ -15,7 +15,7 @@ export function CartButton() {
       <ShoppingBag className="size-4" aria-hidden />
       <span className="hidden sm:inline">Basket</span>
       <span
-        className={`grid min-w-5 place-items-center rounded-full px-1 text-xs ${count ? "bg-emerald-500 text-white" : "bg-white/15"}`}
+        className={`grid min-w-5 place-items-center rounded-full px-1 text-xs ${count ? "bg-brand-500 text-white" : "bg-white/15"}`}
       >
         {count}
       </span>

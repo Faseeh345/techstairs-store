@@ -27,7 +27,7 @@ const CATEGORY_TILES = [
 ];
 
 const GRADE_STYLES: Record<string, string> = {
-  emerald: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  brand: "bg-brand-50 text-brand-800 ring-brand-200",
   blue: "bg-blue-50 text-blue-800 ring-blue-200",
   amber: "bg-amber-50 text-amber-800 ring-amber-200",
 };
@@ -41,15 +41,15 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(37,99,235,0.08),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(11,42,111,0.10),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(168,173,184,0.18),transparent_50%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">
               <CheckCircle2 className="size-4" aria-hidden /> Tested across 40+ checkpoints in the UK
             </span>
             <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               Professionally refurbished laptops.{" "}
-              <span className="text-emerald-600">Up to 50% less</span> than new.
+              <span className="text-brand-600">Up to 50% less</span> than new.
             </h1>
             <p className="max-w-xl text-lg text-slate-600">
               Premium MacBooks, ThinkPads and more – inspected, data-wiped and graded by technicians, then backed by a
@@ -58,7 +58,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/?category=laptops#shop"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-700"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700"
               >
                 Shop laptops{Number.isFinite(minLaptopPrice) ? ` from ${formatGBP(minLaptopPrice, { whole: true })}` : ""}
                 <ArrowRight className="size-4" aria-hidden />
@@ -92,17 +92,17 @@ export default async function HomePage() {
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Today&apos;s top pick</p>
                   <p className="font-display font-bold text-slate-950">MacBook Pro 14&quot; M3</p>
                 </div>
-                <span className="rounded-full bg-emerald-600 px-3 py-1 text-sm font-bold text-white">Pristine</span>
+                <span className="rounded-full bg-brand-600 px-3 py-1 text-sm font-bold text-white">Pristine</span>
               </div>
             </div>
             <div className="absolute -left-3 top-8 hidden rounded-2xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-200 sm:block">
               <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <BatteryFull className="size-5 text-emerald-600" aria-hidden /> 96% battery health
+                <BatteryFull className="size-5 text-brand-600" aria-hidden /> 96% battery health
               </p>
             </div>
             <div className="absolute -right-3 bottom-24 hidden rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-lg sm:block">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <ShieldCheck className="size-5 text-emerald-400" aria-hidden /> 12-month warranty
+                <ShieldCheck className="size-5 text-brand-400" aria-hidden /> 12-month warranty
               </p>
             </div>
           </div>
@@ -122,9 +122,9 @@ export default async function HomePage() {
             <Link
               key={slug}
               href={`/?category=${slug}#shop`}
-              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-emerald-400 hover:shadow-md"
+              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-400 hover:shadow-md"
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-emerald-600 group-hover:text-white">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700 transition group-hover:bg-brand-600 group-hover:text-white">
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="min-w-0">
@@ -158,7 +158,7 @@ export default async function HomePage() {
       <section id="grading" className="border-y border-slate-200 bg-white" aria-labelledby="grading-heading">
         <div className="mx-auto max-w-7xl px-4 py-16">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Transparent grading</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-brand-700">Transparent grading</p>
             <h2 id="grading-heading" className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-950">
               How our grading works
             </h2>
@@ -179,7 +179,7 @@ export default async function HomePage() {
                   <ul className="mt-4 space-y-2 text-sm text-slate-600">
                     {[info.screen, info.body, info.battery, "Fully functional, data-wiped, 12-month warranty"].map((line) => (
                       <li key={line} className="flex gap-2">
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-hidden />
+                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
                         {line}
                       </li>
                     ))}
@@ -196,10 +196,10 @@ export default async function HomePage() {
           Our guarantees, as standard
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <article className="rounded-2xl bg-emerald-600 p-6 text-white">
+          <article className="rounded-2xl bg-brand-600 p-6 text-white">
             <RotateCcw className="size-8" aria-hidden />
             <h3 className="mt-4 font-display text-xl font-bold">90-day free returns</h3>
-            <p className="mt-2 text-emerald-50">
+            <p className="mt-2 text-brand-50">
               Three months to make sure it&apos;s right – far beyond the 14 days the law requires. Free prepaid label, full
               refund.
             </p>
@@ -218,7 +218,7 @@ export default async function HomePage() {
             </Link>
           </article>
           <article className="rounded-2xl bg-slate-950 p-6 text-white">
-            <Leaf className="size-8 text-emerald-400" aria-hidden />
+            <Leaf className="size-8 text-brand-400" aria-hidden />
             <h3 className="mt-4 font-display text-xl font-bold">Better for the planet</h3>
             <p className="mt-2 text-slate-300">
               Choosing refurbished keeps devices in use and avoids most of the carbon emitted making a new one.

@@ -47,7 +47,7 @@ export function OrderConfirmation() {
       <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
         <p className="font-display text-xl font-bold">No payment found</p>
         <p className="mt-2 text-slate-600">If you&apos;ve just paid, check your email for a receipt.</p>
-        <Link href="/" className="mt-6 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/" className="mt-6 inline-block rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white">
           Back to the shop
         </Link>
       </div>
@@ -79,7 +79,7 @@ export function OrderConfirmation() {
   const order = result as OrderResponse;
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-      <CheckCircle2 className="mx-auto size-14 text-emerald-600" aria-hidden />
+      <CheckCircle2 className="mx-auto size-14 text-brand-600" aria-hidden />
       <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight">Thank you – your order is confirmed</h1>
       <p className="mt-2 text-slate-600">
         {order.orderNumber ? (
@@ -97,7 +97,7 @@ export function OrderConfirmation() {
         <p className="mt-3 text-sm text-amber-700">Store backend not connected – payment recorded in Stripe only.</p>
       )}
       <div className="mx-auto mt-6 grid max-w-md grid-cols-2 gap-3 text-sm font-medium">
-        <span className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 p-3 text-emerald-800">
+        <span className="flex items-center justify-center gap-2 rounded-xl bg-brand-50 p-3 text-brand-800">
           <RotateCcw className="size-4" aria-hidden /> 90-day returns
         </span>
         <span className="flex items-center justify-center gap-2 rounded-xl bg-blue-50 p-3 text-blue-800">

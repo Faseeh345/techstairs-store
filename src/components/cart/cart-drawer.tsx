@@ -51,7 +51,7 @@ export function CartDrawer() {
             <Link
               href="/#shop"
               onClick={close}
-              className="mt-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="mt-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Browse deals
             </Link>
@@ -114,7 +114,7 @@ export function CartDrawer() {
             </ul>
             <div className="space-y-3 border-t border-slate-200 bg-slate-50 p-5">
               <div className="flex gap-2 text-xs text-slate-600">
-                <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
+                <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 font-medium text-brand-800">
                   <RotateCcw className="size-3.5" /> 90-day returns
                 </span>
                 <span className="flex items-center gap-1 rounded-full bg-blue-50 px-2 py-1 font-medium text-blue-800">
@@ -123,7 +123,7 @@ export function CartDrawer() {
               </div>
               <div className="flex justify-between text-sm text-slate-600">
                 <span>Delivery</span>
-                <span className="font-medium text-emerald-700">Free</span>
+                <span className="font-medium text-brand-700">Free</span>
               </div>
               <div className="flex justify-between text-base font-bold text-slate-950">
                 <span>Subtotal</span>
@@ -132,7 +132,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={close}
-                className="block rounded-full bg-emerald-600 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                className="block rounded-full bg-brand-600 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
               >
                 Checkout securely
               </Link>

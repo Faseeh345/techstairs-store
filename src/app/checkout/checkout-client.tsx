@@ -37,7 +37,7 @@ const UK_POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 const appearance: Appearance = {
   theme: "stripe",
   variables: {
-    colorPrimary: "#059669",
+    colorPrimary: "#0B2A6F",
     colorText: "#0f172a",
     borderRadius: "12px",
     fontFamily: "Inter, system-ui, sans-serif",
@@ -98,7 +98,7 @@ export function CheckoutClient({ publishableKey }: { publishableKey: string | nu
     return (
       <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-10 text-center">
         <p className="font-display text-xl font-bold">Your basket is empty</p>
-        <Link href="/#shop" className="mt-4 inline-block rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white">
+        <Link href="/#shop" className="mt-4 inline-block rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white">
           Browse refurbished deals
         </Link>
       </div>
@@ -112,7 +112,7 @@ export function CheckoutClient({ publishableKey }: { publishableKey: string | nu
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => setContact((c) => ({ ...c, [key]: e.target.value })),
   });
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15";
+    "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15";
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -219,7 +219,7 @@ export function CheckoutClient({ publishableKey }: { publishableKey: string | nu
           </div>
           <div className="flex justify-between">
             <dt className="text-slate-600">Delivery</dt>
-            <dd className="font-medium text-emerald-700">Free</dd>
+            <dd className="font-medium text-brand-700">Free</dd>
           </div>
           <div className="flex justify-between text-base font-bold">
             <dt>Total</dt>
@@ -228,7 +228,7 @@ export function CheckoutClient({ publishableKey }: { publishableKey: string | nu
         </dl>
         <p className="text-[11px] text-slate-500">Total verified against live stock and prices. Includes VAT where applicable.</p>
         <div className="grid grid-cols-2 gap-2 text-xs font-medium">
-          <span className="flex items-center gap-1.5 rounded-lg bg-emerald-50 p-2 text-emerald-800">
+          <span className="flex items-center gap-1.5 rounded-lg bg-brand-50 p-2 text-brand-800">
             <RotateCcw className="size-4" aria-hidden /> 90-day returns
           </span>
           <span className="flex items-center gap-1.5 rounded-lg bg-blue-50 p-2 text-blue-800">
@@ -306,7 +306,7 @@ function PaymentForm({ contact, total }: { contact: Contact; total: number }) {
       <button
         type="submit"
         disabled={!stripe || submitting}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 disabled:opacity-60"
       >
         {submitting ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-4" aria-hidden />}
         Pay {formatGBP(total)}

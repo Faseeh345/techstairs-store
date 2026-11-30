@@ -112,7 +112,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/product/[slug]">, "pa
             <ul className="mt-4 space-y-3">
               {product.highlights.map((h) => (
                 <li key={h} className="flex gap-3 text-slate-700">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden />
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden />
                   {h}
                 </li>
               ))}
@@ -127,8 +127,8 @@ async function ProductDetails({ params }: Pick<PageProps<"/product/[slug]">, "pa
             ))}
             <p>
               Every device is inspected by a technician, securely data-wiped and covered by our{" "}
-              <Link href="/terms#warranty" className="font-medium text-emerald-700 underline">12-month warranty</Link> and{" "}
-              <Link href="/returns" className="font-medium text-emerald-700 underline">90-day free returns</Link>.
+              <Link href="/terms#warranty" className="font-medium text-brand-700 underline">12-month warranty</Link> and{" "}
+              <Link href="/returns" className="font-medium text-brand-700 underline">90-day free returns</Link>.
             </p>
           </div>
         </div>

@@ -13,18 +13,18 @@ export const NAV_CATEGORIES = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="bg-slate-900 text-white">
+      <div className="bg-brand-800 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-1.5 text-[11px] font-medium sm:justify-between sm:text-xs">
-          <Link href="/returns" className="flex items-center gap-1.5 hover:text-emerald-300">
-            <RotateCcw className="size-3.5 text-emerald-400" aria-hidden />
+          <Link href="/returns" className="flex items-center gap-1.5 hover:text-brand-200">
+            <RotateCcw className="size-3.5 text-brand-300" aria-hidden />
             90-day free returns
           </Link>
-          <Link href="/terms#warranty" className="flex items-center gap-1.5 hover:text-emerald-300">
-            <ShieldCheck className="size-3.5 text-emerald-400" aria-hidden />
+          <Link href="/terms#warranty" className="flex items-center gap-1.5 hover:text-brand-200">
+            <ShieldCheck className="size-3.5 text-brand-300" aria-hidden />
             12-month warranty
           </Link>
           <span className="hidden items-center gap-1.5 sm:flex">
-            <Truck className="size-3.5 text-emerald-400" aria-hidden />
+            <Truck className="size-3.5 text-brand-300" aria-hidden />
             Free tracked UK delivery
           </span>
         </div>

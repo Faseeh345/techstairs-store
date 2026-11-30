@@ -12,7 +12,7 @@ export function TrustBadgeRow({ compact = false }: { compact?: boolean }) {
     <ul className={`grid gap-3 ${compact ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-4"}`}>
       {TRUST_POINTS.map(({ icon: Icon, title, detail }) => (
         <li key={title} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-700">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
             <Icon className="size-5" aria-hidden />
           </span>
           <span>

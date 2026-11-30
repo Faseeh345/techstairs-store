@@ -11,7 +11,7 @@ export const GRADING: Record<
     screen: "Flawless display, no scratches",
     body: "No visible marks at arm's length or up close",
     battery: "At least 90% of original capacity",
-    tone: "emerald",
+    tone: "brand",
   },
   Good: {
     summary: "Light signs of use that are invisible from arm's length.",
