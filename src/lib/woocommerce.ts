@@ -416,23 +416,48 @@ export async function getFeaturedProducts(limit = 8) {
   return (featured.length >= 4 ? featured : products).slice(0, limit);
 }
 
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/["'’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function matchesProductSlug(product: Pick<Product, "slug" | "name">, slug: string) {
+  return product.slug === slug || slugify(product.name) === slug || product.slug.startsWith(slug);
+}
+
+/**
+ * Resolve a storefront product by URL slug.
+ * Prefers the published catalogue (simple + variable), with a direct WC slug lookup as fallback.
+ */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (!getWooConfig()) {
-    return DEMO_CATALOG.products.find((p) => p.slug === slug) ?? null;
-  }
+  const normalized = slug.trim().toLowerCase();
+  if (!normalized) return null;
+
+  const products = await getProducts();
+  const fromCatalog = products.find((p) => matchesProductSlug(p, normalized));
+  if (fromCatalog) return fromCatalog;
+
+  if (!getWooConfig()) return null;
 
   try {
     const { data } = await wcGet<WCProduct[]>("products", {
-      slug,
+      slug: normalized,
       status: "publish",
     });
-    const raw = data.find((p) => p.slug === slug) ?? data[0];
-    if (!raw || (raw.type !== "simple" && raw.type !== "variable")) return null;
+    const raw =
+      data.find(
+        (p) => p.slug === normalized || slugify(p.name) === normalized || p.slug.startsWith(normalized),
+      ) ?? data[0];
+    if (!raw) return null;
 
-    if (raw.type === "simple") return mapProduct(raw, []);
-    return mapProduct(raw, await fetchVariations(raw.id));
+    // Simple products map without variations; variable products load their children.
+    if (raw.type === "variable") return mapProduct(raw, await fetchVariations(raw.id));
+    return mapProduct(raw, []);
   } catch (error) {
-    console.error(`[woocommerce] getProductBySlug(${slug}): ${describeError(error).message}`);
+    console.error(`[woocommerce] getProductBySlug(${normalized}): ${describeError(error).message}`);
     return null;
   }
 }

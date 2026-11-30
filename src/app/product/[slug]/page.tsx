@@ -14,6 +14,9 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+/** Allow product URLs that were not known at build time (new WooCommerce listings). */
+export const dynamicParams = true;
+
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
