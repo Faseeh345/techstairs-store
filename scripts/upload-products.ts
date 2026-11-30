@@ -541,7 +541,8 @@ async function main() {
         short_description: `<p>${escapeHtml(copy.short_description)}</p>`,
         description: descriptionHtml,
         categories: categoryId ? [{ id: categoryId }] : [],
-        images: images.slice(0, 6).map((src) => ({ src })),
+        // Only set images when the CSV provides URLs – an empty array would wipe the Woo gallery.
+        ...(images.length ? { images: images.slice(0, 6).map((src) => ({ src })) } : {}),
         attributes: [
           ...GLOBAL_ATTRIBUTES.map((a, position) => ({
             ...attrRef(a.key),
