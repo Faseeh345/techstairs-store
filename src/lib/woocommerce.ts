@@ -104,7 +104,8 @@ export class WooCommerceError extends Error {
 
 const SHOP_CATEGORIES = ["laptops", "smartphones", "tablets", "accessories"];
 const REQUEST_TIMEOUT_MS = 10_000;
-const FETCH_REVALIDATE_SECONDS = 60;
+/** Catalogue freshness window. Keep short for photo/price updates; not 0 (avoids Hostinger 429s). */
+const FETCH_REVALIDATE_SECONDS = 15;
 const WC_MAX_ATTEMPTS = 3;
 const WC_RETRY_DELAY_MS = 300;
 
@@ -465,7 +466,7 @@ export async function loadCatalog(): Promise<Catalog> {
 const cachedLoadCatalog = unstable_cache(
   async (): Promise<Catalog> => loadCatalog(),
   ["catalog"],
-  { revalidate: 60, tags: ["catalog"] },
+  { revalidate: FETCH_REVALIDATE_SECONDS, tags: ["catalog"] },
 );
 
 export async function getCatalog(): Promise<Catalog> {
