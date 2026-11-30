@@ -41,6 +41,8 @@ type Condition = (typeof CONDITIONS)[number];
 
 interface Row {
   model: string;
+  /** Full storefront / listing title. Falls back to `model` when omitted. */
+  title: string;
   brand: string;
   category: string;
   storage: string;
@@ -160,6 +162,7 @@ function parseInventory(file: string): Row[] {
     }
     rows.push({
       model: r.model,
+      title: (r.title || r.model).trim(),
       brand: r.brand,
       category: r.category || "Laptops",
       storage: r.storage || "Standard",
@@ -499,14 +502,15 @@ async function main() {
   for (const [model, group] of groups) {
     const brand = group[0].brand;
     const category = group[0].category;
+    const title = group[0].title || model;
     const slug = slugify(model);
     const parentSku = `TS-${skuPart(model)}`;
-    log.info(`\n${model}  [${parentSku}]  ${group.length} variation(s)`);
+    log.info(`\n${title}  [${parentSku}]  ${group.length} variation(s)`);
 
     try {
       const [categoryId, { copy, source }, existing] = await Promise.all([
         ensureCategory(woo, category),
-        generateCopy(anthropic, model, brand, category, group),
+        generateCopy(anthropic, title, brand, category, group),
         findParent(woo, parentSku, slug),
       ]);
       log.step(`Copy (${source}): "${copy.seo_title}"`);
@@ -533,7 +537,7 @@ async function main() {
         `<p>Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns.</p>`;
 
       const parentPayload = {
-        name: model,
+        name: title,
         slug,
         type: "variable",
         status: "publish",
