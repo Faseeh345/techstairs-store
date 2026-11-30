@@ -1,6 +1,6 @@
 {
   "source": "woocommerce",
-  "generatedAt": "2026-11-30T16:00:59.626Z",
+  "generatedAt": "2026-11-30T16:40:34.495Z",
   "categories": [
     {
       "id": 21,
@@ -24,7 +24,17 @@
       ],
       "highlights": [],
       "seoTitle": "Refurbished Lenovo ThinkPad X1 Carbon Gen 9 | TechStairs",
-      "images": [],
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/d8dbed0c-0a6a-4671-869f-f1a7a1766e0f.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_115022-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_115717-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_115755-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_115936-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_120007-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/b46819f3-9a14-472c-a9f9-61dabf0fa994.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/d8dbed0c-0a6a-4671-869f-f1a7a1766e0f-1.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/e721b844-9ae9-490c-9379-69fcc97847d9.webp"
+      ],
       "attributeOptions": {
         "storage": [
           "256GB"
@@ -50,7 +60,7 @@
             "condition": "Good"
           },
           "batteryHealth": null,
-          "image": null
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/d8dbed0c-0a6a-4671-869f-f1a7a1766e0f.webp"
         }
       ],
       "priceRange": {
