@@ -1,6 +1,6 @@
 {
   "source": "woocommerce",
-  "generatedAt": "2026-11-30T20:06:56.361Z",
+  "generatedAt": "2026-11-30T20:22:51.486Z",
   "categories": [
     {
       "id": 21,
@@ -12,7 +12,7 @@
   "products": [
     {
       "id": 37,
-      "slug": "lenovo-thinkpad-x1-carbon-gen-9",
+      "slug": "lenovo-x1-carbon-gen-9-core-i7-11th-gen-16-256-original-charger-14-inches",
       "sku": "TS-LENOVO-THINKPAD-X1-CARBON-GEN-9",
       "name": "Lenovo X1 Carbon gen 9 Core i7 11th Gen 16 256 | Original Charger | 14 Inches",
       "brand": "Lenovo",
@@ -78,7 +78,7 @@
     },
     {
       "id": 35,
-      "slug": "microsoft-surface-laptop-5",
+      "slug": "microsoft-surface-5-i5-12th-gen-16-256-touchscreen-original-charger-box-packed",
       "sku": "TS-MICROSOFT-SURFACE-LAPTOP-5",
       "name": "Microsoft Surface 5 i5 12th gen 16 256 Touchscreen | Original Charger | Box Packed",
       "brand": "Microsoft",
@@ -134,7 +134,7 @@
     },
     {
       "id": 33,
-      "slug": "hp-zbook-firefly-14-g8",
+      "slug": "hp-zbook-firefly-14-g8-i7-1165g7-mobile-workstation-16-256-original-charger",
       "sku": "TS-HP-ZBOOK-FIREFLY-14-G8",
       "name": "HP ZBook Firefly 14 G8 i7-1165G7 Mobile Workstation 16 256 | Original Charger",
       "brand": "HP",
@@ -190,7 +190,7 @@
     },
     {
       "id": 31,
-      "slug": "hp-elitebook-840-g8",
+      "slug": "hp-840-g8-i5-11th-gen-8-256-original-charger",
       "sku": "TS-HP-ELITEBOOK-840-G8",
       "name": "HP 840 G8 i5 11th Gen 8 256 | Original Charger",
       "brand": "HP",
@@ -246,7 +246,7 @@
     },
     {
       "id": 29,
-      "slug": "dell-latitude-5420",
+      "slug": "dell-latitude-5420-i5-11th-gen-8gb-256-ssd-grade-a-original-charger-included",
       "sku": "TS-DELL-LATITUDE-5420",
       "name": "Dell Latitude 5420 i5 -11th gen 8GB/256 SSD Grade A Original Charger Included",
       "brand": "Dell",
@@ -306,69 +306,6 @@
       "priceRange": {
         "min": 249,
         "max": 249
-      },
-      "featured": false
-    },
-    {
-      "id": 19,
-      "slug": "dell-latitude-5420-i5-11th-gen-8gb-256-ssd-grade-a-original-charger-included",
-      "sku": "",
-      "name": "Dell Latitude 5420 i5 -11th gen 8GB/256 SSD Grade A Original Charger Included",
-      "brand": "Dell",
-      "categorySlug": "uncategorized",
-      "categoryName": "Uncategorized",
-      "shortDescription": "Model: Dell Latitude 5420 (2021) Processor: Intel Core i5 11th Gen (2.60 GHz) RAM: 8GB Storage: 256GB SSD (Solid State Drive) Display: 14-inch Full HD (1920 x 1080) Graphics: Intel Iris Xe Graphics Keyboard: Built-in Keyboard Operating System: Windows 11 Pro Features: Built-in Webcam, Keyboard, HDMI &amp; Standard Connectivity Colour: Silver",
-      "description": [
-        "Dell Latitude 5420 14\" Laptop – Intel Core i5 (11th Gen), 8GB RAM, 256GB SSD, Windows 11 Pro Up for sale is a used Dell Latitude 5420 business laptop in silver. Lightweight, reliable, and well-suited for students and office workers , this 14-inch laptop handles everyday tasks such as coursework, essays, spreadsheets, emails, web browsing, and video calls smoothly. Key Specifications: Model: Dell Latitude 5420 (2021) Processor: Intel Core i5 11th Gen (2.60 GHz) RAM: 8GB Storage: 256GB SSD (Solid State Drive) Display: 14-inch Full HD (1920 x 1080) Graphics: Intel Iris Xe Graphics Keyboard: Built-in Keyboard Operating System: Windows 11 Pro Features: Built-in Webcam, Keyboard, HDMI &amp; Standard Connectivity Colour: Silver Condition &amp; What's Included: Condition: Used – Tested and in full working order. Please check all photos carefully for cosmetic condition before bidding or buying. Included: Dell Latitude 5420 Laptop + Power Charger. Dispatched within 3 working days via tracked postage (or collection available from Hinckley). Please review all photos and message with any questions before bidding or buying! &nbsp;"
-      ],
-      "highlights": [
-        "8GB RAM",
-        "Good cosmetic condition – fully functional",
-        "12-month warranty and 90-day free returns"
-      ],
-      "ram": "8GB",
-      "seoTitle": null,
-      "images": [
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/6ae1e8b5-ac20-4f76-90c6-0d4f9594040e.webp",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130325-scaled.jpg",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130012-scaled.jpg",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130138-scaled.jpg",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130358-scaled.jpg",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130534-scaled.jpg",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/daa88317-1c72-4b5c-ae1e-048c8f835a6b.webp",
-        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/fe733cfc-26cd-475d-a34f-d225f28352aa.webp"
-      ],
-      "attributeOptions": {
-        "storage": [
-          "Standard"
-        ],
-        "color": [
-          "Standard"
-        ],
-        "condition": [
-          "Good"
-        ]
-      },
-      "variations": [
-        {
-          "id": 19,
-          "sku": "19",
-          "price": 250,
-          "compareAtPrice": null,
-          "stockQuantity": null,
-          "inStock": true,
-          "attributes": {
-            "storage": "Standard",
-            "color": "Standard",
-            "condition": "Good"
-          },
-          "batteryHealth": null,
-          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/6ae1e8b5-ac20-4f76-90c6-0d4f9594040e.webp"
-        }
-      ],
-      "priceRange": {
-        "min": 250,
-        "max": 250
       },
       "featured": false
     }

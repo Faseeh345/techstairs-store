@@ -503,9 +503,9 @@ async function main() {
     const brand = group[0].brand;
     const category = group[0].category;
     const title = group[0].title || model;
-    const slug = slugify(model);
+    const slug = slugify(title);
     const parentSku = `TS-${skuPart(model)}`;
-    log.info(`\n${title}  [${parentSku}]  ${group.length} variation(s)`);
+    log.info(`\n${title}  [${parentSku}]  /product/${slug}  ${group.length} variation(s)`);
 
     try {
       const [categoryId, { copy, source }, existing] = await Promise.all([
@@ -514,6 +514,17 @@ async function main() {
         findParent(woo, parentSku, slug),
       ]);
       log.step(`Copy (${source}): "${copy.seo_title}"`);
+
+      // Free the target slug if another product already owns it (e.g. legacy eBay import).
+      if (woo && !DRY_RUN) {
+        const slugOwners = await woo.get<WCProduct[]>("products", { slug, status: "any" });
+        for (const owner of slugOwners) {
+          if (existing && owner.id === existing.id) continue;
+          const legacySlug = `${slug}-legacy-${owner.id}`;
+          await woo.put(`products/${owner.id}`, { slug: legacySlug, status: "private" });
+          log.warn(`Moved conflicting product #${owner.id} to private slug ${legacySlug}`);
+        }
+      }
 
       const images: string[] = [];
       for (const url of unique(group.map((r) => r.imageUrl).filter((u): u is string => !!u))) {
