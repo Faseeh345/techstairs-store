@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         destination: "/product/:slug",
         permanent: true,
       },
+      {
+        source: "/product/dell-latitude-5420-i5-11th-gen-8gb-256-ssd-grade-a-original-charger-included",
+        destination: "/product/dell-latitude-5420",
+        permanent: true,
+      },
     ];
   },
 };

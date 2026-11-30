@@ -1,0 +1,317 @@
+{
+  "source": "woocommerce",
+  "generatedAt": "2026-11-30T16:00:59.626Z",
+  "categories": [
+    {
+      "id": 21,
+      "slug": "laptops",
+      "name": "Laptops",
+      "count": 5
+    }
+  ],
+  "products": [
+    {
+      "id": 37,
+      "slug": "lenovo-thinkpad-x1-carbon-gen-9",
+      "sku": "TS-LENOVO-THINKPAD-X1-CARBON-GEN-9",
+      "name": "Lenovo ThinkPad X1 Carbon Gen 9",
+      "brand": "Lenovo",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "The Lenovo ThinkPad X1 Carbon Gen 9 delivers exceptional portability and performance in a lightweight carbon-fibre chassis. Powered by 11th Gen Intel processors and featuring the iconic ThinkPad keyboard, this ultrabook is built for professionals who demand reliability and all-day productivity on the move.",
+      "description": [
+        "The Lenovo ThinkPad X1 Carbon Gen 9 delivers exceptional portability and performance in a lightweight carbon-fibre chassis. Powered by 11th Gen Intel processors and featuring the iconic ThinkPad keyboard, this ultrabook is built for professionals who demand reliability and all-day productivity on the move. Ultralight carbon-fibre design weighing under 1.13kg for effortless portability 11th Gen Intel Core processors with Iris Xe graphics for responsive multitasking Legendary ThinkPad keyboard with deep key travel and precision TrackPoint 256GB SSD storage with rapid boot times and application loading 12-month warranty and 90-day free returns included with every device Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [],
+      "seoTitle": "Refurbished Lenovo ThinkPad X1 Carbon Gen 9 | TechStairs",
+      "images": [],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 38,
+          "sku": "TS-LENOVO-THINKPAD-X1-CARBON-GEN-9-256GB-STANDARD-GOOD",
+          "price": 550,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Standard",
+            "condition": "Good"
+          },
+          "batteryHealth": null,
+          "image": null
+        }
+      ],
+      "priceRange": {
+        "min": 550,
+        "max": 550
+      },
+      "featured": false
+    },
+    {
+      "id": 35,
+      "slug": "microsoft-surface-laptop-5",
+      "sku": "TS-MICROSOFT-SURFACE-LAPTOP-5",
+      "name": "Microsoft Surface Laptop 5",
+      "brand": "Microsoft",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "The Microsoft Surface Laptop 5 delivers premium performance in an elegantly slim design, perfect for professionals and students alike. Powered by 12th Gen Intel processors and featuring a stunning PixelSense touchscreen, this versatile laptop handles everything from productivity tasks to creative work with ease. Its lightweight aluminium chassis and all-day battery life make it an ideal companion for work on the move.",
+      "description": [
+        "The Microsoft Surface Laptop 5 delivers premium performance in an elegantly slim design, perfect for professionals and students alike. Powered by 12th Gen Intel processors and featuring a stunning PixelSense touchscreen, this versatile laptop handles everything from productivity tasks to creative work with ease. Its lightweight aluminium chassis and all-day battery life make it an ideal companion for work on the move. 12th Gen Intel processor for responsive multitasking Vibrant PixelSense touchscreen with excellent colour accuracy 256GB SSD storage with fast boot and load times Lightweight design under 1.3kg for ultimate portability All-day battery life for uninterrupted productivity Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [],
+      "seoTitle": "Refurbished Microsoft Surface Laptop 5 256GB | TechStairs",
+      "images": [],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 36,
+          "sku": "TS-MICROSOFT-SURFACE-LAPTOP-5-256GB-STANDARD-GOOD",
+          "price": 497,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Standard",
+            "condition": "Good"
+          },
+          "batteryHealth": null,
+          "image": null
+        }
+      ],
+      "priceRange": {
+        "min": 497,
+        "max": 497
+      },
+      "featured": false
+    },
+    {
+      "id": 33,
+      "slug": "hp-zbook-firefly-14-g8",
+      "sku": "TS-HP-ZBOOK-FIREFLY-14-G8",
+      "name": "HP ZBook Firefly 14 G8",
+      "brand": "HP",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "The HP ZBook Firefly 14 G8 combines mobile workstation performance with exceptional portability in a sleek 14-inch chassis. Designed for professionals who demand power on the move, this refurbished unit has passed our rigorous 40+ point inspection and comes with a comprehensive 12-month warranty for complete peace of mind.",
+      "description": [
+        "The HP ZBook Firefly 14 G8 combines mobile workstation performance with exceptional portability in a sleek 14-inch chassis. Designed for professionals who demand power on the move, this refurbished unit has passed our rigorous 40+ point inspection and comes with a comprehensive 12-month warranty for complete peace of mind. Professional mobile workstation with 14-inch display for enhanced productivity 256GB storage provides reliable capacity for applications and project files Lightweight and durable design built to MIL-STD-810H standards Comprehensive 12-month warranty and 90-day free returns included Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [],
+      "seoTitle": "Refurbished HP ZBook Firefly 14 G8 | 12-Month Warranty",
+      "images": [],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 34,
+          "sku": "TS-HP-ZBOOK-FIREFLY-14-G8-256GB-STANDARD-GOOD",
+          "price": 330,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Standard",
+            "condition": "Good"
+          },
+          "batteryHealth": null,
+          "image": null
+        }
+      ],
+      "priceRange": {
+        "min": 330,
+        "max": 330
+      },
+      "featured": false
+    },
+    {
+      "id": 31,
+      "slug": "hp-elitebook-840-g8",
+      "sku": "TS-HP-ELITEBOOK-840-G8",
+      "name": "HP EliteBook 840 G8",
+      "brand": "HP",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "The HP EliteBook 840 G8 combines enterprise-grade build quality with modern performance in a compact 14-inch chassis. Powered by 11th Gen Intel processors and featuring HP&#8217;s premium EliteBook construction, this professionally refurbished model delivers reliable computing for business users and students alike. Each unit passes our rigorous 40+ point inspection and includes a full 12-month warranty for complete peace of mind.",
+      "description": [
+        "The HP EliteBook 840 G8 combines enterprise-grade build quality with modern performance in a compact 14-inch chassis. Powered by 11th Gen Intel processors and featuring HP's premium EliteBook construction, this professionally refurbished model delivers reliable computing for business users and students alike. Each unit passes our rigorous 40+ point inspection and includes a full 12-month warranty for complete peace of mind. 14-inch display with slim bezels in a durable magnesium alloy chassis 11th Gen Intel Core processor for responsive multitasking performance 256GB SSD storage provides fast boot times and ample space for files Enterprise-grade security features including TPM 2.0 and optional fingerprint reader Lightweight design under 1.5kg, ideal for professionals on the move Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [],
+      "seoTitle": "Refurbished HP EliteBook 840 G8 | 12-Month Warranty",
+      "images": [],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 32,
+          "sku": "TS-HP-ELITEBOOK-840-G8-256GB-STANDARD-GOOD",
+          "price": 250,
+          "compareAtPrice": null,
+          "stockQuantity": 16,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Standard",
+            "condition": "Good"
+          },
+          "batteryHealth": null,
+          "image": null
+        }
+      ],
+      "priceRange": {
+        "min": 250,
+        "max": 250
+      },
+      "featured": false
+    },
+    {
+      "id": 29,
+      "slug": "dell-latitude-5420",
+      "sku": "TS-DELL-LATITUDE-5420",
+      "name": "Dell Latitude 5420",
+      "brand": "Dell",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "The Dell Latitude 5420 is a dependable business laptop built for productivity and portability. This professionally refurbished unit features 256GB of storage, making it ideal for everyday computing, office work and remote collaboration. Backed by our 12-month warranty and rigorously tested through our 40+ point inspection process.",
+      "description": [
+        "The Dell Latitude 5420 is a dependable business laptop built for productivity and portability. This professionally refurbished unit features 256GB of storage, making it ideal for everyday computing, office work and remote collaboration. Backed by our 12-month warranty and rigorously tested through our 40+ point inspection process. Dell Latitude 5420 with 256GB storage for business and personal use Pristine cosmetic condition following professional refurbishment 12-month warranty and 90-day free returns included as standard Passed our comprehensive 40+ point inspection for reliability Compact business-grade design ideal for work from anywhere Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [],
+      "seoTitle": "Refurbished Dell Latitude 5420 | 256GB | TechStairs",
+      "images": [],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Pristine"
+        ]
+      },
+      "variations": [
+        {
+          "id": 30,
+          "sku": "TS-DELL-LATITUDE-5420-256GB-STANDARD-PRISTINE",
+          "price": 249,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Standard",
+            "condition": "Pristine"
+          },
+          "batteryHealth": null,
+          "image": null
+        }
+      ],
+      "priceRange": {
+        "min": 249,
+        "max": 249
+      },
+      "featured": false
+    },
+    {
+      "id": 19,
+      "slug": "dell-latitude-5420-i5-11th-gen-8gb-256-ssd-grade-a-original-charger-included",
+      "sku": "",
+      "name": "Dell Latitude 5420 i5 -11th gen 8GB/256 SSD Grade A Original Charger Included",
+      "brand": "Dell",
+      "categorySlug": "uncategorized",
+      "categoryName": "Uncategorized",
+      "shortDescription": "Model: Dell Latitude 5420 (2021) Processor: Intel Core i5 11th Gen (2.60 GHz) RAM: 8GB Storage: 256GB SSD (Solid State Drive) Display: 14-inch Full HD (1920 x 1080) Graphics: Intel Iris Xe Graphics Keyboard: Built-in Keyboard Operating System: Windows 11 Pro Features: Built-in Webcam, Keyboard, HDMI &amp; Standard Connectivity Colour: Silver",
+      "description": [
+        "Dell Latitude 5420 14\" Laptop – Intel Core i5 (11th Gen), 8GB RAM, 256GB SSD, Windows 11 Pro Up for sale is a used Dell Latitude 5420 business laptop in silver. Lightweight, reliable, and well-suited for students and office workers , this 14-inch laptop handles everyday tasks such as coursework, essays, spreadsheets, emails, web browsing, and video calls smoothly. Key Specifications: Model: Dell Latitude 5420 (2021) Processor: Intel Core i5 11th Gen (2.60 GHz) RAM: 8GB Storage: 256GB SSD (Solid State Drive) Display: 14-inch Full HD (1920 x 1080) Graphics: Intel Iris Xe Graphics Keyboard: Built-in Keyboard Operating System: Windows 11 Pro Features: Built-in Webcam, Keyboard, HDMI &amp; Standard Connectivity Colour: Silver Condition &amp; What's Included: Condition: Used – Tested and in full working order. Please check all photos carefully for cosmetic condition before bidding or buying. Included: Dell Latitude 5420 Laptop + Power Charger. Dispatched within 3 working days via tracked postage (or collection available from Hinckley). Please review all photos and message with any questions before bidding or buying! &nbsp;"
+      ],
+      "highlights": [],
+      "seoTitle": null,
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/6ae1e8b5-ac20-4f76-90c6-0d4f9594040e.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130325-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130012-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130138-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130358-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_130534-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/daa88317-1c72-4b5c-ae1e-048c8f835a6b.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/fe733cfc-26cd-475d-a34f-d225f28352aa.webp"
+      ],
+      "attributeOptions": {
+        "storage": [
+          "Standard"
+        ],
+        "color": [
+          "Standard"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 19,
+          "sku": "19",
+          "price": 250,
+          "compareAtPrice": null,
+          "stockQuantity": null,
+          "inStock": true,
+          "attributes": {
+            "storage": "Standard",
+            "color": "Standard",
+            "condition": "Good"
+          },
+          "batteryHealth": null,
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/6ae1e8b5-ac20-4f76-90c6-0d4f9594040e.webp"
+        }
+      ],
+      "priceRange": {
+        "min": 250,
+        "max": 250
+      },
+      "featured": false
+    }
+  ]
+}

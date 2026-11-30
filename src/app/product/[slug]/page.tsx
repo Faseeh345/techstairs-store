@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CheckCircle2, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
@@ -84,6 +84,8 @@ async function ProductDetails({ params }: Pick<PageProps<"/product/[slug]">, "pa
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
+  // Canonicalise eBay-style long slugs onto the shorter uploaded product slug.
+  if (product.slug !== slug) redirect(`/product/${product.slug}`);
 
   const related = (await getProducts(product.categorySlug)).filter((p) => p.id !== product.id).slice(0, 4);
   const jsonLd = JSON.stringify(productJsonLd(product)).replace(/</g, "\\u003c");

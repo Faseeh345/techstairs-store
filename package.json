@@ -12,6 +12,7 @@
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "upload-products": "tsx scripts/upload-products.ts",
+    "catalog-snapshot": "node scripts/generate-catalog-snapshot.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

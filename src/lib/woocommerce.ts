@@ -1,6 +1,7 @@
 import "server-only";
 import WooCommerceRestApi from "@woocommerce/woocommerce-rest-api";
 import { unstable_cache } from "next/cache";
+import catalogSnapshot from "@/data/catalog-snapshot.json";
 import { DEMO_CATALOG } from "./demo-data";
 import { getWooConfig } from "./env";
 import { stripTags } from "./format";
@@ -14,6 +15,13 @@ import type {
   Product,
   ProductVariation,
 } from "./types";
+
+/** Build-time WooCommerce snapshot – used when live Hostinger API is down/unconfigured. */
+const SNAPSHOT_CATALOG: Catalog = {
+  source: "woocommerce",
+  categories: catalogSnapshot.categories as Category[],
+  products: catalogSnapshot.products as Product[],
+};
 
 /* ---------- Raw WooCommerce REST shapes (only the fields we use) ---------- */
 
@@ -407,13 +415,25 @@ export async function fetchVariations(productId: number): Promise<WCVariation[]>
   return wcGetAll<WCVariation>(`products/${productId}/variations`);
 }
 
+function fallbackCatalog(reason: string): Catalog {
+  if (lastGoodCatalog) {
+    console.warn(`[woocommerce] ${reason} – serving last good catalogue (${lastGoodCatalog.products.length} products).`);
+    return lastGoodCatalog;
+  }
+  if (SNAPSHOT_CATALOG.products.length > 0) {
+    console.warn(`[woocommerce] ${reason} – serving build snapshot (${SNAPSHOT_CATALOG.products.length} products).`);
+    return SNAPSHOT_CATALOG;
+  }
+  console.warn(`[woocommerce] ${reason} – serving demo catalogue.`);
+  return DEMO_CATALOG;
+}
+
 /**
  * Uncached catalogue load.
- * Demo data is only used when WooCommerce is unconfigured.
- * Transient Hostinger failures reuse the last successful catalogue instead of flipping to demo.
+ * Prefer live WooCommerce; on failure use last-good → build snapshot → demo (only if nothing else).
  */
 export async function loadCatalog(): Promise<Catalog> {
-  if (!getWooConfig()) return DEMO_CATALOG;
+  if (!getWooConfig()) return fallbackCatalog("WooCommerce API keys are not configured");
   try {
     const [categories, rawProducts] = await Promise.all([fetchCategories(), fetchShopProducts()]);
     const products = (
@@ -423,30 +443,17 @@ export async function loadCatalog(): Promise<Catalog> {
       })
     ).filter((p): p is Product => p !== null);
 
-    if (products.length === 0) {
-      if (lastGoodCatalog) {
-        console.warn("[woocommerce] Empty product list – serving last good catalogue.");
-        return lastGoodCatalog;
-      }
-      console.warn("[woocommerce] No products found – returning empty catalogue.");
-      return { source: "woocommerce", categories: categories, products: [] };
-    }
+    if (products.length === 0) return fallbackCatalog("Empty product list from WooCommerce");
 
     const catalog: Catalog = {
       source: "woocommerce",
-      categories: categories.length ? categories : (lastGoodCatalog?.categories ?? []),
+      categories: categories.length ? categories : (lastGoodCatalog?.categories ?? SNAPSHOT_CATALOG.categories),
       products,
     };
     lastGoodCatalog = catalog;
     return catalog;
   } catch (error) {
-    if (lastGoodCatalog) {
-      console.error(`[woocommerce] ${describeError(error).message} – serving last good catalogue.`);
-      return lastGoodCatalog;
-    }
-    // Re-throw so unstable_cache does not persist a failed/empty result as the warm catalogue.
-    console.error(`[woocommerce] ${describeError(error).message} – no last good catalogue available.`);
-    throw describeError(error);
+    return fallbackCatalog(describeError(error).message);
   }
 }
 
@@ -457,16 +464,10 @@ const cachedLoadCatalog = unstable_cache(
 );
 
 export async function getCatalog(): Promise<Catalog> {
-  if (!getWooConfig()) return DEMO_CATALOG;
   try {
     return await cachedLoadCatalog();
   } catch (error) {
-    if (lastGoodCatalog) {
-      console.error(`[woocommerce] cached load failed (${describeError(error).message}) – serving last good catalogue.`);
-      return lastGoodCatalog;
-    }
-    console.error(`[woocommerce] cached load failed (${describeError(error).message}) – returning empty catalogue.`);
-    return { source: "woocommerce", categories: [], products: [] };
+    return fallbackCatalog(`cached load failed (${describeError(error).message})`);
   }
 }
 
@@ -494,22 +495,40 @@ function slugify(value: string) {
 }
 
 function matchesProductSlug(product: Pick<Product, "slug" | "name">, slug: string) {
-  return product.slug === slug || slugify(product.name) === slug || product.slug.startsWith(slug);
+  return (
+    product.slug === slug ||
+    slugify(product.name) === slug ||
+    product.slug.startsWith(slug) ||
+    slug.startsWith(product.slug)
+  );
+}
+
+function pickBestSlugMatch(products: Product[], slug: string): Product | undefined {
+  const exact = products.find((p) => p.slug === slug);
+  if (exact) return exact;
+  const byName = products.find((p) => slugify(p.name) === slug);
+  if (byName) return byName;
+  // Prefer the shortest matching slug (canonical variable product over long eBay-title simple).
+  const fuzzy = products
+    .filter((p) => p.slug.startsWith(slug) || slug.startsWith(p.slug))
+    .sort((a, b) => a.slug.length - b.slug.length);
+  return fuzzy[0];
 }
 
 /**
  * Resolve a storefront product by URL slug.
- * Prefers the published catalogue (simple + variable), with a direct WC slug lookup as fallback.
+ * Always searches the published catalogue (simple + variable) first so PDP URLs match the homepage.
  */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   const normalized = slug.trim().toLowerCase();
   if (!normalized) return null;
 
   const products = await getProducts();
-  const fromCatalog = products.find((p) => matchesProductSlug(p, normalized));
+  const fromCatalog = pickBestSlugMatch(products, normalized);
   if (fromCatalog) return fromCatalog;
 
-  if (!getWooConfig()) return null;
+  // Snapshot / demo already searched via getProducts(); try a direct WC lookup next.
+  if (!getWooConfig()) return pickBestSlugMatch(SNAPSHOT_CATALOG.products, normalized) ?? null;
 
   try {
     const { data } = await wcGet<WCProduct[]>("products", {
@@ -518,16 +537,19 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     });
     const raw =
       data.find(
-        (p) => p.slug === normalized || slugify(p.name) === normalized || p.slug.startsWith(normalized),
+        (p) =>
+          p.slug === normalized ||
+          slugify(p.name) === normalized ||
+          p.slug.startsWith(normalized) ||
+          normalized.startsWith(p.slug),
       ) ?? data[0];
-    if (!raw) return null;
+    if (!raw) return pickBestSlugMatch(SNAPSHOT_CATALOG.products, normalized) ?? null;
 
-    // Simple products map without variations; variable products load their children.
     if (raw.type === "variable") return mapProduct(raw, await fetchVariations(raw.id));
     return mapProduct(raw, []);
   } catch (error) {
     console.error(`[woocommerce] getProductBySlug(${normalized}): ${describeError(error).message}`);
-    return null;
+    return pickBestSlugMatch(SNAPSHOT_CATALOG.products, normalized) ?? null;
   }
 }
 
