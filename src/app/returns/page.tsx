@@ -28,7 +28,7 @@ export default function ReturnsPage() {
       <h2>How to return an item</h2>
       <ol>
         <li>
-          Email <a href="mailto:returns@techstairs.co.uk">returns@techstairs.co.uk</a> with your order number and the item you&apos;re
+          Email <a href="mailto:contact@techstairs.co.uk">contact@techstairs.co.uk</a> with your order number and the item you&apos;re
           returning. Telling us why helps us improve, but it&apos;s optional.
         </li>
         <li>We&apos;ll reply within one working day with a returns authorisation number and prepaid label.</li>
@@ -80,7 +80,8 @@ export default function ReturnsPage() {
 
       <h2>Questions?</h2>
       <p>
-        Email <a href="mailto:hello@techstairs.co.uk">hello@techstairs.co.uk</a> – we reply Monday to Friday, 9am–5:30pm.
+        Email <a href="mailto:contact@techstairs.co.uk">contact@techstairs.co.uk</a> or call{" "}
+        <a href="tel:+447342818122">07342 818122</a> – we reply Monday to Friday, 9am–5:30pm.
       </p>
     </PolicyPage>
   );

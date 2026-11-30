@@ -21,7 +21,8 @@ export default function TermsPage() {
       <p>
         techstairs.co.uk is operated by TechStairs (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Registered company details: [Company name],
         registered in England and Wales, company number [00000000], registered office [address]. VAT number [GB000000000]. You
-        can contact us at <a href="mailto:hello@techstairs.co.uk">hello@techstairs.co.uk</a>.
+        can contact us at <a href="mailto:contact@techstairs.co.uk">contact@techstairs.co.uk</a> or
+        on <a href="tel:+447342818122">07342 818122</a>.
       </p>
 
       <h2>2. Refurbished products and grading</h2>
@@ -82,7 +83,7 @@ export default function TermsPage() {
         <li>Normal cosmetic wear after delivery.</li>
       </ul>
       <p>
-        To make a claim, email <a href="mailto:warranty@techstairs.co.uk">warranty@techstairs.co.uk</a> with your order number and a
+        To make a claim, email <a href="mailto:contact@techstairs.co.uk">contact@techstairs.co.uk</a> with your order number and a
         description of the fault.
       </p>
 

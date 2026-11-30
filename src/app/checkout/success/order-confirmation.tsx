@@ -70,7 +70,9 @@ export function OrderConfirmation() {
         <p className="mt-2 text-amber-900">{result.error}</p>
         <p className="mt-4 text-sm text-amber-800">
           Payment reference: <span className="font-mono">{paymentIntentId}</span>. Questions? Email{" "}
-          <a href="mailto:hello@techstairs.co.uk" className="underline">hello@techstairs.co.uk</a>.
+          <a href="mailto:contact@techstairs.co.uk" className="underline">contact@techstairs.co.uk</a>
+          {" "}or call{" "}
+          <a href="tel:+447342818122" className="underline">07342 818122</a>.
         </p>
       </div>
     );

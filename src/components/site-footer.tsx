@@ -36,7 +36,16 @@ export function SiteFooter() {
         <div>
           <h3 className="mb-3 text-sm font-semibold text-white">Contact</h3>
           <ul className="space-y-2 text-sm">
-            <li><a href="mailto:hello@techstairs.co.uk" className="hover:text-white">hello@techstairs.co.uk</a></li>
+            <li>
+              <a href="mailto:contact@techstairs.co.uk" className="hover:text-white">
+                contact@techstairs.co.uk
+              </a>
+            </li>
+            <li>
+              <a href="tel:+447342818122" className="hover:text-white">
+                07342 818122
+              </a>
+            </li>
             <li className="text-slate-400">Mon–Fri, 9am–5:30pm</li>
           </ul>
         </div>
