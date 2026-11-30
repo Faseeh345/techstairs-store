@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   BatteryFull,
@@ -18,6 +19,22 @@ import { GRADING, isCondition } from "@/lib/grading";
 import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS, type AttributeKey, type Product, type ProductVariation } from "@/lib/types";
 import { useCart } from "./cart/cart-provider";
 import { ProductMedia } from "./product-media";
+
+function uniqueImages(product: Product) {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const src of product.images) {
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+    out.push(src);
+  }
+  for (const v of product.variations) {
+    if (!v.image || seen.has(v.image)) continue;
+    seen.add(v.image);
+    out.push(v.image);
+  }
+  return out;
+}
 
 type Selection = Record<AttributeKey, string>;
 
@@ -51,11 +68,22 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [selection, setSelection] = useState<Selection>(() => ({ ...initialVariation(product).attributes }));
   const [notice, setNotice] = useState<string | null>(null);
+  const gallery = useMemo(() => uniqueImages(product), [product]);
+  const [activeImage, setActiveImage] = useState<string | null>(
+    () => initialVariation(product).image ?? gallery[0] ?? null,
+  );
 
   const variation = useMemo(() => product.variations.find((v) => matches(v, selection)) ?? null, [product, selection]);
   const keys = ATTRIBUTE_KEYS.filter(
     (k) => product.attributeOptions[k].length > 1 || (product.attributeOptions[k][0] ?? "Standard") !== "Standard",
   );
+
+  useEffect(() => {
+    if (variation?.image) setActiveImage(variation.image);
+  }, [variation?.id, variation?.image]);
+
+  const mainImage =
+    activeImage && gallery.includes(activeImage) ? activeImage : (variation?.image ?? gallery[0] ?? null);
 
   const select = (key: AttributeKey, value: string) => {
     const next = { ...selection, [key]: value };
@@ -112,19 +140,54 @@ export function ProductConfigurator({ product }: { product: Product }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
       <div className="lg:sticky lg:top-36 lg:self-start">
-        <div className="relative grid aspect-square place-items-center rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-10">
-          <ProductMedia
-            src={variation?.image ?? product.images[0]}
-            alt={`${product.name} in ${selection.color}`}
-            category={product.categorySlug}
-            color={selection.color}
-            className="h-full w-full"
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
-          <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
-            {selection.condition} condition
-          </span>
+        <div className="flex gap-3">
+          {gallery.length > 1 && (
+            <div
+              role="listbox"
+              aria-label="Product photos"
+              className="flex max-h-[min(70vw,28rem)] w-14 shrink-0 flex-col gap-2 overflow-y-auto sm:max-h-[min(50vw,32rem)] sm:w-16 lg:max-h-[32rem]"
+            >
+              {gallery.map((src, index) => {
+                const selected = mainImage === src;
+                return (
+                  <button
+                    key={src}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    aria-label={`Photo ${index + 1} of ${gallery.length}`}
+                    onClick={() => setActiveImage(src)}
+                    className={`relative aspect-square shrink-0 overflow-hidden rounded-lg border-2 bg-white transition ${
+                      selected
+                        ? "border-brand-600 ring-2 ring-brand-600/15"
+                        : "border-slate-200 hover:border-slate-400"
+                    }`}
+                  >
+                    <Image src={src} alt="" fill unoptimized sizes="64px" className="object-cover" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <div className="relative grid min-w-0 flex-1 aspect-square place-items-center rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-6 sm:p-10">
+            <ProductMedia
+              src={mainImage}
+              alt={`${product.name} in ${selection.color}`}
+              category={product.categorySlug}
+              color={selection.color}
+              className="h-full w-full"
+              priority
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
+            <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
+              {selection.condition} condition
+            </span>
+            {gallery.length > 1 && (
+              <span className="absolute bottom-4 right-4 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+                {Math.max(1, gallery.indexOf(mainImage ?? "") + 1)} / {gallery.length}
+              </span>
+            )}
+          </div>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
           <div className="flex items-center gap-2 rounded-xl bg-brand-50 p-3 font-medium text-brand-900 ring-1 ring-brand-200">
