@@ -44,6 +44,7 @@ interface Row {
   brand: string;
   category: string;
   storage: string;
+  ram: string | null;
   color: string;
   condition: Condition;
   batteryHealth: number | null;
@@ -142,12 +143,16 @@ function parseInventory(file: string): Row[] {
     const price = Number(r.price);
     const stock = Number.parseInt(r.stock, 10);
     const battery = r.battery_health ? Number.parseInt(r.battery_health, 10) : null;
+    const ramRaw = (r.ram || "").trim();
+    const ramMatch = ramRaw.match(/(\d+)\s*GB/i);
+    const ram = ramMatch ? `${ramMatch[1]}GB` : ramRaw || null;
     const problems = [
       !r.model && "model is empty",
       !condition && `condition "${r.condition}" must be one of ${CONDITIONS.join("/")}`,
       !(price > 0) && `price "${r.price}" is invalid`,
       !(stock >= 0) && `stock "${r.stock}" is invalid`,
       battery !== null && !(battery > 0 && battery <= 100) && `battery_health "${r.battery_health}" is invalid`,
+      ramRaw && !ramMatch && `ram "${r.ram}" should look like 8GB or 16GB`,
     ].filter(Boolean);
     if (problems.length) {
       log.warn(`Skipping CSV line ${line}: ${problems.join("; ")}`);
@@ -158,6 +163,7 @@ function parseInventory(file: string): Row[] {
       brand: r.brand,
       category: r.category || "Laptops",
       storage: r.storage || "Standard",
+      ram,
       color: r.color || "Standard",
       condition: condition!,
       batteryHealth: battery,
@@ -227,19 +233,32 @@ const SEO_SCHEMA = {
   additionalProperties: false,
 };
 
+function formatSsd(storage: string) {
+  if (/ssd|hdd|nvme/i.test(storage)) return storage;
+  return `${storage} SSD`;
+}
+
 function fallbackCopy(model: string, brand: string, rows: Row[]): SeoContent {
-  const storage = sortStorage(unique(rows.map((r) => r.storage)));
+  const storage = sortStorage(unique(rows.map((r) => r.storage))).map(formatSsd);
+  const ram = unique(rows.map((r) => r.ram).filter((v): v is string => !!v));
+  const conditions = unique(rows.map((r) => r.condition));
   const from = Math.min(...rows.map((r) => r.price));
+  const highlights = [
+    ...ram.map((r) => `${r} RAM`),
+    storage.length === 1 ? storage[0] : `Available in ${storage.join(", ")}`,
+    conditions.length === 1
+      ? `${conditions[0]} cosmetic condition – fully functional`
+      : `Graded ${conditions.join(", ")} – fully functional`,
+    "Battery health certified above 80%",
+    "12-month warranty and 90-day free returns",
+  ];
   return {
     seo_title: `Refurbished ${model} | From £${Math.floor(from)}`.slice(0, 60),
     meta_description: `Buy a refurbished ${model} from £${Math.floor(from)}. Tested in the UK, 12-month warranty and 90-day free returns.`.slice(0, 155),
-    short_description: `A professionally refurbished ${brand} ${model.replace(new RegExp(`^${brand}\\s+`, "i"), "")}, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.`,
-    highlights: [
-      `Available in ${storage.join(", ")}`,
-      `Graded ${unique(rows.map((r) => r.condition)).join(", ")} – fully functional`,
-      "Battery health certified above 80%",
-      "12-month warranty and 90-day free returns",
-    ],
+    short_description: `A professionally refurbished ${brand} ${model.replace(new RegExp(`^${brand}\\s+`, "i"), "")}${
+      ram[0] ? ` with ${ram[0]} RAM` : ""
+    }${storage[0] ? ` and ${storage[0]}` : ""}, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.`,
+    highlights,
   };
 }
 
@@ -271,7 +290,8 @@ async function generateCopy(anthropic: Anthropic | null, model: string, brand: s
     model,
     brand,
     category,
-    storage_options: sortStorage(unique(rows.map((r) => r.storage))),
+    storage_options: sortStorage(unique(rows.map((r) => r.storage))).map(formatSsd),
+    ram_options: unique(rows.map((r) => r.ram).filter((v): v is string => !!v)),
     colours: unique(rows.map((r) => r.color)),
     conditions: unique(rows.map((r) => r.condition)),
     price_range_gbp: [Math.min(...prices), Math.max(...prices)],
@@ -538,6 +558,7 @@ async function main() {
         })),
         meta_data: [
           { key: "ts_brand", value: brand },
+          { key: "ts_ram", value: unique(group.map((r) => r.ram).filter((v): v is string => !!v)).join(", ") },
           { key: "ts_seo_title", value: copy.seo_title },
           { key: "ts_meta_description", value: copy.meta_description },
           { key: "ts_highlights", value: JSON.stringify(copy.highlights) },

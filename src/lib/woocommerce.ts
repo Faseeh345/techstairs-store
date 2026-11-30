@@ -6,6 +6,7 @@ import { DEMO_CATALOG } from "./demo-data";
 import { getWooConfig } from "./env";
 import { stripTags } from "./format";
 import { CONDITIONS } from "./grading";
+import { defaultHighlights, parseRam } from "./product-specs";
 import type {
   AttributeKey,
   CartLineInput,
@@ -16,11 +17,28 @@ import type {
   ProductVariation,
 } from "./types";
 
+function normalizeSnapshotProduct(raw: Product): Product {
+  const ram =
+    raw.ram ??
+    parseRam(raw.name, raw.shortDescription, ...(raw.description ?? [])) ??
+    null;
+  const highlights =
+    raw.highlights?.length > 0
+      ? raw.highlights
+      : defaultHighlights({
+          ram,
+          categorySlug: raw.categorySlug,
+          attributeOptions: raw.attributeOptions,
+          variations: raw.variations,
+        });
+  return { ...raw, ram, highlights };
+}
+
 /** Build-time WooCommerce snapshot – used when live Hostinger API is down/unconfigured. */
 const SNAPSHOT_CATALOG: Catalog = {
   source: "woocommerce",
   categories: catalogSnapshot.categories as Category[],
-  products: catalogSnapshot.products as Product[],
+  products: (catalogSnapshot.products as Product[]).map(normalizeSnapshotProduct),
 };
 
 /* ---------- Raw WooCommerce REST shapes (only the fields we use) ---------- */
@@ -247,6 +265,27 @@ function attributeKey(attr: WCAttribute): AttributeKey | null {
   return null;
 }
 
+function extractRam(raw: WCProduct): string | null {
+  const fromMeta = meta(raw.meta_data, "ts_ram", "ram", "_ram");
+  if (fromMeta) {
+    const value = String(fromMeta).trim();
+    if (value) {
+      const match = value.match(/(\d+)\s*GB/i);
+      return match ? `${match[1]}GB` : value;
+    }
+  }
+  const ramAttr = raw.attributes.find((a) => {
+    const name = (a.slug || a.name).toLowerCase().replace(/^pa_/, "");
+    return name === "ram" || name === "memory" || name.startsWith("ram");
+  });
+  const option = ramAttr?.option ?? ramAttr?.options?.[0];
+  if (option) {
+    const match = String(option).match(/(\d+)\s*GB/i);
+    return match ? `${match[1]}GB` : String(option).trim();
+  }
+  return parseRam(raw.name, stripTags(raw.short_description || ""), stripTags(raw.description || ""));
+}
+
 function meta(list: WCMeta[], ...keys: string[]) {
   for (const key of keys) {
     const found = list.find((m) => m.key === key);
@@ -366,6 +405,14 @@ function mapProduct(raw: WCProduct, rawVariations: WCVariation[]): Product | nul
   const prices = variations.map((v) => v.price).filter((p) => p > 0);
   const brandAttr = raw.attributes.find((a) => a.name.toLowerCase() === "brand");
   const description = stripTags(raw.description).split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  const ram = extractRam(raw);
+  const highlights = parseHighlights(meta(raw.meta_data, "ts_highlights"));
+  const productBase = {
+    ram,
+    categorySlug: category.slug,
+    attributeOptions,
+    variations,
+  };
 
   return {
     id: raw.id,
@@ -377,7 +424,8 @@ function mapProduct(raw: WCProduct, rawVariations: WCVariation[]): Product | nul
     categoryName: category.name,
     shortDescription: stripTags(raw.short_description).replace(/\n+/g, " "),
     description,
-    highlights: parseHighlights(meta(raw.meta_data, "ts_highlights")),
+    highlights: highlights.length ? highlights : defaultHighlights(productBase),
+    ram,
     seoTitle: (meta(raw.meta_data, "ts_seo_title", "rank_math_title", "_yoast_wpseo_title") as string) ?? null,
     images: raw.images.map((i) => i.src),
     attributeOptions,

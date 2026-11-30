@@ -82,6 +82,7 @@ function buildProduct(spec: DemoSpec): Product {
     shortDescription: spec.shortDescription,
     description: spec.description,
     highlights: spec.highlights,
+    ram: null,
     seoTitle: null,
     images: [],
     attributeOptions: {

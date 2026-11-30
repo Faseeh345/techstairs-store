@@ -3,7 +3,7 @@ export type AttributeKey = "storage" | "color" | "condition";
 export const ATTRIBUTE_KEYS: AttributeKey[] = ["storage", "color", "condition"];
 
 export const ATTRIBUTE_LABELS: Record<AttributeKey, string> = {
-  storage: "Storage",
+  storage: "SSD / Storage",
   color: "Colour",
   condition: "Condition",
 };
@@ -41,6 +41,8 @@ export interface Product {
   shortDescription: string;
   description: string[];
   highlights: string[];
+  /** e.g. "8GB" or "16GB" – from Woo meta, attributes, or parsed copy. */
+  ram: string | null;
   seoTitle: string | null;
   images: string[];
   attributeOptions: Record<AttributeKey, string[]>;

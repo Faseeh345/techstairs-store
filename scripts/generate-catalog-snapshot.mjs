@@ -108,6 +108,52 @@ function stripTags(html) {
     .trim();
 }
 
+function parseRam(...texts) {
+  for (const text of texts) {
+    if (!text) continue;
+    const patterns = [
+      /(\d+)\s*GB\s*(?:RAM|memory|unified memory)/i,
+      /(\d+)\s*GB\s*\/\s*\d+\s*(?:GB\s*)?(?:SSD|HDD)/i,
+      /(\d+)GB\/\d+\s*(?:GB\s*)?(?:SSD|HDD)/i,
+      /(?:RAM|memory)[:\s]+(\d+)\s*GB/i,
+    ];
+    for (const pattern of patterns) {
+      const match = String(text).match(pattern);
+      if (match?.[1]) return `${match[1]}GB`;
+    }
+  }
+  return null;
+}
+
+function extractRam(raw) {
+  const fromMeta = meta(raw.meta_data, "ts_ram", "ram", "_ram");
+  if (fromMeta) {
+    const match = String(fromMeta).match(/(\d+)\s*GB/i);
+    if (match) return `${match[1]}GB`;
+  }
+  return parseRam(raw.name, stripTags(raw.short_description), stripTags(raw.description));
+}
+
+function formatStorage(storage, categorySlug) {
+  if (!storage || storage === "Standard") return null;
+  if (/ssd|hdd|nvme/i.test(storage)) return storage;
+  if (categorySlug === "laptops" || categorySlug === "tablets") return `${storage} SSD`;
+  return storage;
+}
+
+function defaultHighlights(ram, categorySlug, attributeOptions) {
+  const bullets = [];
+  if (ram) bullets.push(`${ram} RAM`);
+  const storage = (attributeOptions.storage || []).map((s) => formatStorage(s, categorySlug)).filter(Boolean);
+  if (storage.length === 1) bullets.push(storage[0]);
+  else if (storage.length > 1) bullets.push(`Storage options: ${storage.join(", ")}`);
+  const conditions = (attributeOptions.condition || []).filter((c) => c !== "Standard");
+  if (conditions.length === 1) bullets.push(`${conditions[0]} cosmetic condition – fully functional`);
+  else if (conditions.length > 1) bullets.push(`Graded ${conditions.join(", ")} – fully functional`);
+  bullets.push("12-month warranty and 90-day free returns");
+  return bullets;
+}
+
 function mapProduct(raw, variations) {
   const vars = variations.length ? variations : [mapSimple(raw)];
   const prices = vars.map((v) => v.price).filter((p) => p > 0);
@@ -115,6 +161,17 @@ function mapProduct(raw, variations) {
   const attributeOptions = { storage: [], color: [], condition: [] };
   for (const keyName of Object.keys(attributeOptions)) {
     attributeOptions[keyName] = [...new Set(vars.map((v) => v.attributes[keyName]))];
+  }
+  const ram = extractRam(raw);
+  const metaHighlights = meta(raw.meta_data, "ts_highlights");
+  let highlights = [];
+  if (typeof metaHighlights === "string" && metaHighlights.trim()) {
+    try {
+      const parsed = JSON.parse(metaHighlights);
+      if (Array.isArray(parsed)) highlights = parsed.map(String);
+    } catch {
+      highlights = metaHighlights.split("\n").map((s) => s.trim()).filter(Boolean);
+    }
   }
   return {
     id: raw.id,
@@ -129,7 +186,8 @@ function mapProduct(raw, variations) {
       .split(/\n+/)
       .map((s) => s.trim())
       .filter(Boolean),
-    highlights: [],
+    highlights: highlights.length ? highlights : defaultHighlights(ram, category.slug, attributeOptions),
+    ram,
     seoTitle: meta(raw.meta_data, "ts_seo_title") || null,
     images: (raw.images || []).map((i) => i.src),
     attributeOptions,

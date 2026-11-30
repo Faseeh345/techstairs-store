@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { batteryNote, formatGBP, swatchFor } from "@/lib/format";
 import { GRADING, isCondition } from "@/lib/grading";
+import { formatStorageLabel, productSpecChips } from "@/lib/product-specs";
 import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS, type AttributeKey, type Product, type ProductVariation } from "@/lib/types";
 import { useCart } from "./cart/cart-provider";
 import { ProductMedia } from "./product-media";
@@ -120,6 +121,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const saving = variation?.compareAtPrice && price ? variation.compareAtPrice - price : 0;
   const lowStock = variation?.inStock && variation.stockQuantity !== null && variation.stockQuantity <= 3;
   const grade = isCondition(selection.condition) ? GRADING[selection.condition] : null;
+  const specs = productSpecChips(product, variation);
 
   const addToBasket = () => {
     if (!variation?.inStock) return;
@@ -205,6 +207,18 @@ export function ProductConfigurator({ product }: { product: Product }) {
           <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
             {product.name}
           </h1>
+          {specs.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key specifications">
+              {specs.map((spec) => (
+                <li
+                  key={spec}
+                  className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-800 ring-1 ring-slate-200"
+                >
+                  {spec}
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-3 text-slate-600">{product.shortDescription}</p>
         </div>
 
@@ -305,7 +319,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                           aria-hidden
                         />
                       )}
-                      {value}
+                      {key === "storage"
+                        ? (formatStorageLabel(value, product.categorySlug) ?? value)
+                        : value}
                     </span>
                     <span
                       className={`text-xs ${

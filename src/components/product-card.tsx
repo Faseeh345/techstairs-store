@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { formatGBP } from "@/lib/format";
+import { productSpecChips } from "@/lib/product-specs";
 import type { Product } from "@/lib/types";
 import { ProductMedia } from "./product-media";
 
@@ -12,6 +13,7 @@ export function cheapestVariation(product: Product) {
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const variation = cheapestVariation(product);
   const soldOut = !product.variations.some((v) => v.inStock);
+  const specs = productSpecChips(product, variation);
   const saving =
     variation?.compareAtPrice && variation.compareAtPrice > variation.price
       ? Math.round((1 - variation.price / variation.compareAtPrice) * 100)
@@ -48,14 +50,18 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         <h3 className="font-display text-base font-bold leading-snug text-slate-950 group-hover:text-brand-700">
           {product.name}
         </h3>
-        <p className="line-clamp-2 text-sm text-slate-500">{product.highlights[0] ?? product.shortDescription}</p>
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {product.attributeOptions.condition.map((c) => (
-            <span key={c} className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              {c}
-            </span>
-          ))}
-        </div>
+        {specs.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 pt-0.5" aria-label="Key specifications">
+            {specs.map((spec) => (
+              <span
+                key={spec}
+                className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700"
+              >
+                {spec}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>
             <span className="block text-xs text-slate-500">From</span>

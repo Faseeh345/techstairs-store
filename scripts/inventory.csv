@@ -1,6 +1,6 @@
-model,brand,category,storage,color,condition,battery_health,price,stock,image_url
-"Dell Latitude 5420",Dell,Laptops,256GB,Standard,Pristine,,249.00,1,
-"HP EliteBook 840 G8",HP,Laptops,256GB,Standard,Good,,250.00,16,
-"HP ZBook Firefly 14 G8",HP,Laptops,256GB,Standard,Good,,330.00,1,
-"Microsoft Surface Laptop 5",Microsoft,Laptops,256GB,Standard,Good,,497.00,1,
-"Lenovo ThinkPad X1 Carbon Gen 9",Lenovo,Laptops,256GB,Standard,Good,,550.00,1,
+model,brand,category,storage,ram,color,condition,battery_health,price,stock,image_url
+"Dell Latitude 5420",Dell,Laptops,256GB,8GB,Standard,Pristine,,249.00,1,
+"HP EliteBook 840 G8",HP,Laptops,256GB,,Standard,Good,,250.00,16,
+"HP ZBook Firefly 14 G8",HP,Laptops,256GB,,Standard,Good,,330.00,1,
+"Microsoft Surface Laptop 5",Microsoft,Laptops,256GB,,Standard,Good,,497.00,1,
+"Lenovo ThinkPad X1 Carbon Gen 9",Lenovo,Laptops,256GB,,Standard,Good,,550.00,1,
