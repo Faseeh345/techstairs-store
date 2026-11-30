@@ -97,8 +97,22 @@ export class WooCommerceError extends Error {
 const SHOP_CATEGORIES = ["laptops", "smartphones", "tablets", "accessories"];
 const REQUEST_TIMEOUT_MS = 10_000;
 const FETCH_REVALIDATE_SECONDS = 60;
+const WC_MAX_ATTEMPTS = 3;
+const WC_RETRY_DELAY_MS = 300;
 
 let client: WooCommerceRestApi | null | undefined;
+
+/**
+ * Isolate-local copy of the last successful WooCommerce catalogue.
+ * Used when Hostinger briefly 429s/times out so we never flip back to the demo set.
+ */
+let lastGoodCatalog: Catalog | null = null;
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isRetryableStatus(status?: number) {
+  return status === 429 || (typeof status === "number" && status >= 500);
+}
 
 export function getWooClient(): WooCommerceRestApi | null {
   if (client !== undefined) return client;
@@ -127,7 +141,7 @@ function describeError(error: unknown): WooCommerceError {
   return new WooCommerceError(`WooCommerce request failed${status ? ` (${status})` : ""}: ${detail}`, status);
 }
 
-/** Cached GET against the WooCommerce REST API (Next.js Data Cache, 60s). */
+/** Cached GET against the WooCommerce REST API (Next.js Data Cache, 60s) with 429/5xx retries. */
 async function wcGet<T>(endpoint: string, params: Record<string, unknown> = {}) {
   const config = getWooConfig();
   if (!config) throw new WooCommerceError("WooCommerce API keys are not configured.");
@@ -140,32 +154,52 @@ async function wcGet<T>(endpoint: string, params: Record<string, unknown> = {}) 
     url.searchParams.set(key, String(value));
   }
 
-  let response: Response;
-  try {
-    response = await fetch(url.toString(), {
-      headers: { Accept: "application/json" },
-      next: { revalidate: FETCH_REVALIDATE_SECONDS },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-  } catch (error) {
-    throw describeError(error);
-  }
-
-  if (!response.ok) {
-    let detail = response.statusText;
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= WC_MAX_ATTEMPTS; attempt++) {
     try {
-      const body = (await response.json()) as { message?: string; code?: string };
-      detail = body.message ?? body.code ?? detail;
-    } catch {
-      // ignore JSON parse failures
+      const response = await fetch(url.toString(), {
+        headers: { Accept: "application/json" },
+        next: { revalidate: FETCH_REVALIDATE_SECONDS },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+
+      if (!response.ok) {
+        let detail = response.statusText;
+        try {
+          const body = (await response.json()) as { message?: string; code?: string };
+          detail = body.message ?? body.code ?? detail;
+        } catch {
+          // ignore JSON parse failures
+        }
+        const error = new WooCommerceError(
+          `WooCommerce request failed (${response.status}): ${detail}`,
+          response.status,
+        );
+        if (isRetryableStatus(response.status) && attempt < WC_MAX_ATTEMPTS) {
+          lastError = error;
+          await sleep(WC_RETRY_DELAY_MS * attempt);
+          continue;
+        }
+        throw error;
+      }
+
+      return {
+        data: (await response.json()) as T,
+        totalPages: Number(response.headers.get("x-wp-totalpages") ?? 1),
+      };
+    } catch (error) {
+      lastError = error;
+      const err = describeError(error);
+      const retryable = isRetryableStatus(err.status) || err.status === undefined;
+      if (retryable && attempt < WC_MAX_ATTEMPTS) {
+        await sleep(WC_RETRY_DELAY_MS * attempt);
+        continue;
+      }
+      throw err;
     }
-    throw new WooCommerceError(`WooCommerce request failed (${response.status}): ${detail}`, response.status);
   }
 
-  return {
-    data: (await response.json()) as T,
-    totalPages: Number(response.headers.get("x-wp-totalpages") ?? 1),
-  };
+  throw describeError(lastError);
 }
 
 async function wcGetAll<T>(endpoint: string, params: Record<string, unknown> = {}) {
@@ -373,7 +407,11 @@ export async function fetchVariations(productId: number): Promise<WCVariation[]>
   return wcGetAll<WCVariation>(`products/${productId}/variations`);
 }
 
-/** Uncached catalogue load. Falls back to demo data if keys are missing or the API fails. */
+/**
+ * Uncached catalogue load.
+ * Demo data is only used when WooCommerce is unconfigured.
+ * Transient Hostinger failures reuse the last successful catalogue instead of flipping to demo.
+ */
 export async function loadCatalog(): Promise<Catalog> {
   if (!getWooConfig()) return DEMO_CATALOG;
   try {
@@ -384,22 +422,53 @@ export async function loadCatalog(): Promise<Catalog> {
         return mapProduct(p, await fetchVariations(p.id));
       })
     ).filter((p): p is Product => p !== null);
+
     if (products.length === 0) {
-      console.warn("[woocommerce] No products found – serving demo catalogue.");
-      return DEMO_CATALOG;
+      if (lastGoodCatalog) {
+        console.warn("[woocommerce] Empty product list – serving last good catalogue.");
+        return lastGoodCatalog;
+      }
+      console.warn("[woocommerce] No products found – returning empty catalogue.");
+      return { source: "woocommerce", categories: categories, products: [] };
     }
-    return { source: "woocommerce", categories: categories.length ? categories : DEMO_CATALOG.categories, products };
+
+    const catalog: Catalog = {
+      source: "woocommerce",
+      categories: categories.length ? categories : (lastGoodCatalog?.categories ?? []),
+      products,
+    };
+    lastGoodCatalog = catalog;
+    return catalog;
   } catch (error) {
-    console.error(`[woocommerce] ${describeError(error).message} – serving demo catalogue.`);
-    return DEMO_CATALOG;
+    if (lastGoodCatalog) {
+      console.error(`[woocommerce] ${describeError(error).message} – serving last good catalogue.`);
+      return lastGoodCatalog;
+    }
+    // Re-throw so unstable_cache does not persist a failed/empty result as the warm catalogue.
+    console.error(`[woocommerce] ${describeError(error).message} – no last good catalogue available.`);
+    throw describeError(error);
   }
 }
 
-export const getCatalog = unstable_cache(
+const cachedLoadCatalog = unstable_cache(
   async (): Promise<Catalog> => loadCatalog(),
   ["catalog"],
   { revalidate: 60, tags: ["catalog"] },
 );
+
+export async function getCatalog(): Promise<Catalog> {
+  if (!getWooConfig()) return DEMO_CATALOG;
+  try {
+    return await cachedLoadCatalog();
+  } catch (error) {
+    if (lastGoodCatalog) {
+      console.error(`[woocommerce] cached load failed (${describeError(error).message}) – serving last good catalogue.`);
+      return lastGoodCatalog;
+    }
+    console.error(`[woocommerce] cached load failed (${describeError(error).message}) – returning empty catalogue.`);
+    return { source: "woocommerce", categories: [], products: [] };
+  }
+}
 
 export async function getCategories() {
   return (await getCatalog()).categories;
