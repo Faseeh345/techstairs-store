@@ -14,8 +14,9 @@ const base = (process.env.WC_STORE_URL || "https://api.techstairs.co.uk").replac
 const key = process.env.WC_CONSUMER_KEY;
 const secret = process.env.WC_CONSUMER_SECRET;
 if (!key?.startsWith("ck_") || !secret?.startsWith("cs_")) {
-  console.error("WC_CONSUMER_KEY / WC_CONSUMER_SECRET required in .env.local");
-  process.exit(1);
+  // Keep the committed snapshot so Cloudflare builds still ship a usable fallback.
+  console.warn("WC keys unavailable – keeping existing src/data/catalog-snapshot.json");
+  process.exit(0);
 }
 
 async function wcGet(endpoint, params = {}) {

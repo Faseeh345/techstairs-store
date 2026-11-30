@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { decodeLinesMetadata, getStripe } from "@/lib/stripe";
-import { getWooClient, wcPost } from "@/lib/woocommerce";
+import { findOrderByTransactionId, getWooClient, wcPost } from "@/lib/woocommerce";
 
 interface WCOrder {
   id: number;
@@ -18,8 +18,7 @@ interface OrderResult {
   total: number;
 }
 
-// Guards against the success page firing twice for the same payment within one server instance;
-// PaymentIntent metadata (wc_order_id) is the durable idempotency record.
+// Soft de-dupe within one Worker isolate. Cross-isolate safety uses Stripe metadata + WC transaction_id lookup.
 const inFlight = new Map<string, Promise<OrderResult>>();
 
 function splitName(name: string | null | undefined) {
@@ -27,7 +26,23 @@ function splitName(name: string | null | undefined) {
   return { first_name: parts[0] ?? "", last_name: parts.slice(1).join(" ") };
 }
 
-async function createOrder(stripe: Stripe, intent: Stripe.PaymentIntent): Promise<OrderResult> {
+function toLineItems(lines: ReturnType<typeof decodeLinesMetadata>) {
+  return lines.map((line) => {
+    const item: { product_id: number; quantity: number; variation_id?: number } = {
+      product_id: line.productId,
+      quantity: line.quantity,
+    };
+    // Simple products use a synthetic variation id === product id; Woo expects product_id only.
+    if (line.variationId && line.variationId !== line.productId) {
+      item.variation_id = line.variationId;
+    }
+    return item;
+  });
+}
+
+async function createOrder(stripe: Stripe, intentId: string): Promise<OrderResult> {
+  // Re-read the PaymentIntent so concurrent isolates see any wc_order_id already written.
+  const intent = await stripe.paymentIntents.retrieve(intentId, { expand: ["latest_charge"] });
   const charge = typeof intent.latest_charge === "object" ? intent.latest_charge : null;
   const email = intent.receipt_email ?? charge?.billing_details.email ?? null;
   const total = intent.amount_received / 100 || intent.amount / 100;
@@ -45,6 +60,14 @@ async function createOrder(stripe: Stripe, intent: Stripe.PaymentIntent): Promis
   if (!getWooClient()) {
     console.warn(`[orders] WooCommerce not configured – payment ${intent.id} recorded in Stripe only.`);
     return { orderId: null, orderNumber: null, demo: true, email, total };
+  }
+
+  const existing = await findOrderByTransactionId(intent.id);
+  if (existing) {
+    await stripe.paymentIntents.update(intent.id, {
+      metadata: { wc_order_id: String(existing.id), wc_order_number: existing.number },
+    });
+    return { orderId: existing.id, orderNumber: existing.number, demo: false, email, total };
   }
 
   const lines = decodeLinesMetadata(intent.metadata);
@@ -81,7 +104,7 @@ async function createOrder(stripe: Stripe, intent: Stripe.PaymentIntent): Promis
     transaction_id: intent.id,
     billing,
     shipping: shippingAddress,
-    line_items: lines.map((l) => ({ product_id: l.productId, variation_id: l.variationId, quantity: l.quantity })),
+    line_items: toLineItems(lines),
     shipping_lines: [{ method_id: "free_shipping", method_title: "Free tracked UK delivery", total: "0.00" }],
     meta_data: [
       { key: "stripe_payment_intent", value: intent.id },
@@ -128,7 +151,7 @@ export async function POST(request: Request) {
 
   let pending = inFlight.get(intent.id);
   if (!pending) {
-    pending = createOrder(stripe, intent).finally(() => setTimeout(() => inFlight.delete(intent.id), 60_000));
+    pending = createOrder(stripe, intent.id).finally(() => setTimeout(() => inFlight.delete(intent.id), 60_000));
     inFlight.set(intent.id, pending);
   }
 
@@ -136,6 +159,27 @@ export async function POST(request: Request) {
     const result = await pending;
     return NextResponse.json({ ...result, paymentStatus: intent.status });
   } catch (error) {
+    // Another isolate may have won the race and created the order – recover before failing the customer.
+    const recovered = await findOrderByTransactionId(intent.id);
+    if (recovered) {
+      try {
+        await stripe.paymentIntents.update(intent.id, {
+          metadata: { wc_order_id: String(recovered.id), wc_order_number: recovered.number },
+        });
+      } catch {
+        // Metadata update is best-effort; the Woo order already exists.
+      }
+      const charge = typeof intent.latest_charge === "object" ? intent.latest_charge : null;
+      return NextResponse.json({
+        orderId: recovered.id,
+        orderNumber: recovered.number,
+        demo: false,
+        email: intent.receipt_email ?? charge?.billing_details.email ?? null,
+        total: intent.amount_received / 100 || intent.amount / 100,
+        paymentStatus: intent.status,
+      });
+    }
+
     console.error(`[orders] Failed to create WooCommerce order for ${intent.id}`, error);
     return NextResponse.json(
       {

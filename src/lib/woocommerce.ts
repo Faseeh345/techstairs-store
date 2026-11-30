@@ -197,8 +197,13 @@ async function wcGet<T>(endpoint: string, params: Record<string, unknown> = {}) 
       };
     } catch (error) {
       lastError = error;
-      const err = describeError(error);
-      const retryable = isRetryableStatus(err.status) || err.status === undefined;
+      const err = error instanceof WooCommerceError ? error : describeError(error);
+      const causeName = (error as { name?: string })?.name ?? "";
+      const retryable =
+        isRetryableStatus(err.status) ||
+        causeName === "TimeoutError" ||
+        causeName === "AbortError" ||
+        (err.status === undefined && error instanceof Error && /timeout|aborted|fetch failed|network/i.test(error.message));
       if (retryable && attempt < WC_MAX_ATTEMPTS) {
         await sleep(WC_RETRY_DELAY_MS * attempt);
         continue;
@@ -494,25 +499,21 @@ function slugify(value: string) {
     .replace(/^-|-$/g, "");
 }
 
-function matchesProductSlug(product: Pick<Product, "slug" | "name">, slug: string) {
-  return (
-    product.slug === slug ||
-    slugify(product.name) === slug ||
-    product.slug.startsWith(slug) ||
-    slug.startsWith(product.slug)
-  );
-}
-
 function pickBestSlugMatch(products: Product[], slug: string): Product | undefined {
   const exact = products.find((p) => p.slug === slug);
   if (exact) return exact;
   const byName = products.find((p) => slugify(p.name) === slug);
   if (byName) return byName;
-  // Prefer the shortest matching slug (canonical variable product over long eBay-title simple).
-  const fuzzy = products
-    .filter((p) => p.slug.startsWith(slug) || slug.startsWith(p.slug))
-    .sort((a, b) => a.slug.length - b.slug.length);
-  return fuzzy[0];
+  // Only map long eBay-style URLs onto a shorter canonical slug (slug === product.slug + "-...").
+  // Prefer variable products (more variations), then the longest matching prefix.
+  const prefixed = products
+    .filter((p) => slug.startsWith(`${p.slug}-`))
+    .sort((a, b) => {
+      const byVariations = b.variations.length - a.variations.length;
+      if (byVariations !== 0) return byVariations;
+      return b.slug.length - a.slug.length;
+    });
+  return prefixed[0];
 }
 
 /**
@@ -536,13 +537,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       status: "publish",
     });
     const raw =
-      data.find(
-        (p) =>
-          p.slug === normalized ||
-          slugify(p.name) === normalized ||
-          p.slug.startsWith(normalized) ||
-          normalized.startsWith(p.slug),
-      ) ?? data[0];
+      data.find((p) => p.slug === normalized || slugify(p.name) === normalized) ??
+      data.find((p) => normalized.startsWith(`${p.slug}-`)) ??
+      data[0];
     if (!raw) return pickBestSlugMatch(SNAPSHOT_CATALOG.products, normalized) ?? null;
 
     if (raw.type === "variable") return mapProduct(raw, await fetchVariations(raw.id));
@@ -568,15 +565,25 @@ export class PricingError extends Error {
   }
 }
 
+function findInCatalogs(productId: number, variationId: number, catalogs: Catalog[]) {
+  for (const catalog of catalogs) {
+    const product = catalog.products.find((p) => p.id === productId) ?? null;
+    const variation = product?.variations.find((v) => v.id === variationId);
+    if (product && variation) return { product, variation };
+  }
+  return { product: null, variation: undefined };
+}
+
 /**
- * Re-prices cart lines from the source of truth (live WooCommerce when configured,
- * otherwise demo data). Never trusts client-supplied prices.
+ * Re-prices cart lines from live WooCommerce when available.
+ * Falls back to the active catalogue / build snapshot so checkout still works if Hostinger is briefly down.
  */
 export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine[]> {
   if (!Array.isArray(lines) || lines.length === 0) throw new PricingError("Your basket is empty.");
   if (lines.length > 25) throw new PricingError("Too many items in basket.");
 
-  const live = !!getWooConfig();
+  const fallbackCatalogs = [await getCatalog(), SNAPSHOT_CATALOG, DEMO_CATALOG];
+
   return Promise.all(
     lines.map(async (line) => {
       const productId = Number(line.productId);
@@ -586,9 +593,10 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
         throw new PricingError("Invalid basket line.");
       }
 
-      let product: Product | null;
+      let product: Product | null = null;
       let variation: ProductVariation | undefined;
-      if (live) {
+
+      if (getWooConfig()) {
         try {
           const { data: rawProduct } = await wcGet<WCProduct>(`products/${productId}`);
           if (rawProduct.type === "simple" || variationId === rawProduct.id) {
@@ -601,14 +609,15 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
           }
         } catch (error) {
           const err = describeError(error);
-          throw new PricingError(
-            err.status === 404 ? "An item in your basket is no longer available." : err.message,
-            err.status === 404 ? 409 : 502,
-          );
+          if (err.status === 404) {
+            throw new PricingError("An item in your basket is no longer available.", 409);
+          }
+          console.warn(`[woocommerce] Live pricing failed for #${productId}: ${err.message} – using catalogue fallback.`);
         }
-      } else {
-        product = DEMO_CATALOG.products.find((p) => p.id === productId) ?? null;
-        variation = product?.variations.find((v) => v.id === variationId);
+      }
+
+      if (!product || !variation) {
+        ({ product, variation } = findInCatalogs(productId, variationId, fallbackCatalogs));
       }
 
       if (!product || !variation) throw new PricingError("An item in your basket is no longer available.", 409);
@@ -634,4 +643,22 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
       };
     }),
   );
+}
+
+/** Look up an existing WooCommerce order by Stripe PaymentIntent id (cross-isolate idempotency). */
+export async function findOrderByTransactionId(transactionId: string): Promise<{ id: number; number: string } | null> {
+  if (!getWooConfig()) return null;
+  try {
+    const { data } = await wcGet<Array<{ id: number; number: string; transaction_id?: string }>>("orders", {
+      search: transactionId,
+      per_page: 20,
+      orderby: "date",
+      order: "desc",
+    });
+    const match = data.find((order) => order.transaction_id === transactionId);
+    return match ? { id: match.id, number: match.number } : null;
+  } catch (error) {
+    console.warn(`[woocommerce] findOrderByTransactionId(${transactionId}): ${describeError(error).message}`);
+    return null;
+  }
 }

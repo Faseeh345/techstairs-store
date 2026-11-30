@@ -34,7 +34,9 @@ export function OrderConfirmation() {
     })
       .then(async (res) => {
         const json = await res.json();
-        if (res.ok || json.paymentStatus === "succeeded") clear();
+        // Only clear the basket once the order API succeeds, so a paid customer
+        // still has line items on screen if WooCommerce recording failed.
+        if (res.ok) clear();
         setResult(res.ok ? json : { error: json.error ?? "We couldn't confirm your order." });
       })
       .catch(() => setResult({ error: "We couldn't reach our servers to confirm your order." }));
