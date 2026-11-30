@@ -55,6 +55,12 @@ interface WCProduct {
   description: string;
   short_description: string;
   price: string;
+  regular_price: string;
+  sale_price: string;
+  stock_status: "instock" | "outofstock" | "onbackorder";
+  stock_quantity: number | null;
+  manage_stock: boolean;
+  purchasable: boolean;
   categories: { id: number; name: string; slug: string }[];
   images: WCImage[];
   attributes: WCAttribute[];
@@ -90,6 +96,7 @@ export class WooCommerceError extends Error {
 
 const SHOP_CATEGORIES = ["laptops", "smartphones", "tablets", "accessories"];
 const REQUEST_TIMEOUT_MS = 10_000;
+const FETCH_REVALIDATE_SECONDS = 60;
 
 let client: WooCommerceRestApi | null | undefined;
 
@@ -120,19 +127,51 @@ function describeError(error: unknown): WooCommerceError {
   return new WooCommerceError(`WooCommerce request failed${status ? ` (${status})` : ""}: ${detail}`, status);
 }
 
-async function wcGet<T>(api: WooCommerceRestApi, endpoint: string, params: Record<string, unknown> = {}) {
+/** Cached GET against the WooCommerce REST API (Next.js Data Cache, 60s). */
+async function wcGet<T>(endpoint: string, params: Record<string, unknown> = {}) {
+  const config = getWooConfig();
+  if (!config) throw new WooCommerceError("WooCommerce API keys are not configured.");
+
+  const url = new URL(`${config.url.replace(/\/$/, "")}/wp-json/wc/v3/${endpoint.replace(/^\//, "")}`);
+  url.searchParams.set("consumer_key", config.consumerKey);
+  url.searchParams.set("consumer_secret", config.consumerSecret);
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null) continue;
+    url.searchParams.set(key, String(value));
+  }
+
+  let response: Response;
   try {
-    const response = await api.get(endpoint, params);
-    return { data: response.data as T, totalPages: Number(response.headers?.["x-wp-totalpages"] ?? 1) };
+    response = await fetch(url.toString(), {
+      headers: { Accept: "application/json" },
+      next: { revalidate: FETCH_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
   } catch (error) {
     throw describeError(error);
   }
+
+  if (!response.ok) {
+    let detail = response.statusText;
+    try {
+      const body = (await response.json()) as { message?: string; code?: string };
+      detail = body.message ?? body.code ?? detail;
+    } catch {
+      // ignore JSON parse failures
+    }
+    throw new WooCommerceError(`WooCommerce request failed (${response.status}): ${detail}`, response.status);
+  }
+
+  return {
+    data: (await response.json()) as T,
+    totalPages: Number(response.headers.get("x-wp-totalpages") ?? 1),
+  };
 }
 
-async function wcGetAll<T>(api: WooCommerceRestApi, endpoint: string, params: Record<string, unknown> = {}) {
+async function wcGetAll<T>(endpoint: string, params: Record<string, unknown> = {}) {
   const results: T[] = [];
   for (let page = 1; page <= 20; page++) {
-    const { data, totalPages } = await wcGet<T[]>(api, endpoint, { per_page: 100, ...params, page });
+    const { data, totalPages } = await wcGet<T[]>(endpoint, { per_page: 100, ...params, page });
     results.push(...data);
     if (page >= totalPages || data.length < 100) break;
   }
@@ -227,8 +266,39 @@ function mapVariation(raw: WCVariation, parent: WCProduct): ProductVariation {
   };
 }
 
+/** Map a simple product into a single synthetic variation so the storefront shape stays uniform. */
+function mapSimpleVariation(raw: WCProduct): ProductVariation {
+  const price = toNumber(raw.price) ?? toNumber(raw.regular_price) ?? 0;
+  const regular = toNumber(raw.regular_price);
+  const compareAt =
+    toNumber(meta(raw.meta_data, "compare_at_price", "new_price")) ?? (regular && regular > price ? regular : null);
+  const battery = toNumber(meta(raw.meta_data, "battery_health", "_battery_health"));
+  const attributes: Record<AttributeKey, string> = { storage: "Standard", color: "Standard", condition: "Good" };
+  for (const attr of raw.attributes) {
+    const key = attributeKey(attr);
+    const option = attr.option ?? attr.options?.[0];
+    if (key && option) attributes[key] = option;
+  }
+  return {
+    id: raw.id,
+    sku: raw.sku || String(raw.id),
+    price,
+    compareAtPrice: compareAt,
+    stockQuantity: typeof raw.stock_quantity === "number" ? raw.stock_quantity : null,
+    inStock: raw.stock_status !== "outofstock" && raw.purchasable !== false && raw.status === "publish",
+    attributes,
+    batteryHealth: battery,
+    image: raw.images[0]?.src ?? null,
+  };
+}
+
 function mapProduct(raw: WCProduct, rawVariations: WCVariation[]): Product | null {
-  const variations = rawVariations.filter((v) => v.status !== "private").map((v) => mapVariation(v, raw));
+  if (raw.status === "private") return null;
+
+  const isSimple = raw.type === "simple" || (raw.type !== "variable" && rawVariations.length === 0);
+  const variations = isSimple
+    ? [mapSimpleVariation(raw)]
+    : rawVariations.filter((v) => v.status !== "private").map((v) => mapVariation(v, raw));
   if (variations.length === 0) return null;
 
   const attributeOptions = { storage: [], color: [], condition: [] } as Record<AttributeKey, string[]>;
@@ -285,33 +355,37 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T)
 
 /* ---------- Public loaders ---------- */
 
-export async function fetchCategories(api: WooCommerceRestApi): Promise<Category[]> {
-  const raw = await wcGetAll<WCCategory>(api, "products/categories", { hide_empty: false });
+export async function fetchCategories(): Promise<Category[]> {
+  const raw = await wcGetAll<WCCategory>("products/categories", { hide_empty: false });
   return raw
     .filter((c) => SHOP_CATEGORIES.includes(c.slug))
     .map((c) => ({ id: c.id, slug: c.slug, name: c.name, count: c.count }))
     .sort((a, b) => SHOP_CATEGORIES.indexOf(a.slug) - SHOP_CATEGORIES.indexOf(b.slug));
 }
 
-export async function fetchVariableProducts(api: WooCommerceRestApi): Promise<WCProduct[]> {
-  return wcGetAll<WCProduct>(api, "products", { type: "variable", status: "publish" });
+/** Published simple + variable products for the storefront catalogue. */
+export async function fetchShopProducts(): Promise<WCProduct[]> {
+  const products = await wcGetAll<WCProduct>("products", { status: "publish" });
+  return products.filter((p) => p.type === "simple" || p.type === "variable");
 }
 
-export async function fetchVariations(api: WooCommerceRestApi, productId: number): Promise<WCVariation[]> {
-  return wcGetAll<WCVariation>(api, `products/${productId}/variations`);
+export async function fetchVariations(productId: number): Promise<WCVariation[]> {
+  return wcGetAll<WCVariation>(`products/${productId}/variations`);
 }
 
 /** Uncached catalogue load. Falls back to demo data if keys are missing or the API fails. */
 export async function loadCatalog(): Promise<Catalog> {
-  const api = getWooClient();
-  if (!api) return DEMO_CATALOG;
+  if (!getWooConfig()) return DEMO_CATALOG;
   try {
-    const [categories, rawProducts] = await Promise.all([fetchCategories(api), fetchVariableProducts(api)]);
+    const [categories, rawProducts] = await Promise.all([fetchCategories(), fetchShopProducts()]);
     const products = (
-      await mapWithConcurrency(rawProducts, 4, async (p) => mapProduct(p, await fetchVariations(api, p.id)))
+      await mapWithConcurrency(rawProducts, 4, async (p) => {
+        if (p.type === "simple") return mapProduct(p, []);
+        return mapProduct(p, await fetchVariations(p.id));
+      })
     ).filter((p): p is Product => p !== null);
     if (products.length === 0) {
-      console.warn("[woocommerce] No variable products found – serving demo catalogue.");
+      console.warn("[woocommerce] No products found – serving demo catalogue.");
       return DEMO_CATALOG;
     }
     return { source: "woocommerce", categories: categories.length ? categories : DEMO_CATALOG.categories, products };
@@ -342,9 +416,25 @@ export async function getFeaturedProducts(limit = 8) {
   return (featured.length >= 4 ? featured : products).slice(0, limit);
 }
 
-export async function getProductBySlug(slug: string) {
-  const { products } = await getCatalog();
-  return products.find((p) => p.slug === slug) ?? null;
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (!getWooConfig()) {
+    return DEMO_CATALOG.products.find((p) => p.slug === slug) ?? null;
+  }
+
+  try {
+    const { data } = await wcGet<WCProduct[]>("products", {
+      slug,
+      status: "publish",
+    });
+    const raw = data.find((p) => p.slug === slug) ?? data[0];
+    if (!raw || (raw.type !== "simple" && raw.type !== "variable")) return null;
+
+    if (raw.type === "simple") return mapProduct(raw, []);
+    return mapProduct(raw, await fetchVariations(raw.id));
+  } catch (error) {
+    console.error(`[woocommerce] getProductBySlug(${slug}): ${describeError(error).message}`);
+    return null;
+  }
 }
 
 export function variantLabel(variation: ProductVariation) {
@@ -370,7 +460,7 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
   if (!Array.isArray(lines) || lines.length === 0) throw new PricingError("Your basket is empty.");
   if (lines.length > 25) throw new PricingError("Too many items in basket.");
 
-  const api = getWooClient();
+  const live = !!getWooConfig();
   return Promise.all(
     lines.map(async (line) => {
       const productId = Number(line.productId);
@@ -382,19 +472,24 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
 
       let product: Product | null;
       let variation: ProductVariation | undefined;
-      if (api) {
-        const [{ data: rawProduct }, { data: rawVariation }] = await Promise.all([
-          wcGet<WCProduct>(api, `products/${productId}`),
-          wcGet<WCVariation>(api, `products/${productId}/variations/${variationId}`),
-        ]).catch((error) => {
+      if (live) {
+        try {
+          const { data: rawProduct } = await wcGet<WCProduct>(`products/${productId}`);
+          if (rawProduct.type === "simple" || variationId === rawProduct.id) {
+            product = mapProduct(rawProduct, []);
+            variation = product?.variations[0];
+          } else {
+            const { data: rawVariation } = await wcGet<WCVariation>(`products/${productId}/variations/${variationId}`);
+            variation = mapVariation(rawVariation, rawProduct);
+            product = { name: rawProduct.name } as Product;
+          }
+        } catch (error) {
           const err = describeError(error);
           throw new PricingError(
             err.status === 404 ? "An item in your basket is no longer available." : err.message,
             err.status === 404 ? 409 : 502,
           );
-        });
-        variation = mapVariation(rawVariation, rawProduct);
-        product = { name: rawProduct.name } as Product;
+        }
       } else {
         product = DEMO_CATALOG.products.find((p) => p.id === productId) ?? null;
         variation = product?.variations.find((v) => v.id === variationId);
@@ -402,18 +497,18 @@ export async function priceCartLines(lines: CartLineInput[]): Promise<PricedLine
 
       if (!product || !variation) throw new PricingError("An item in your basket is no longer available.", 409);
       if (!variation.inStock || variation.price <= 0) {
-        throw new PricingError(`${product.name} (${variantLabel(variation)}) is out of stock.`, 409);
+        throw new PricingError(`${product.name} (${variantLabel(variation) || "standard"}) is out of stock.`, 409);
       }
       if (variation.stockQuantity !== null && quantity > variation.stockQuantity) {
         throw new PricingError(
-          `Only ${variation.stockQuantity} of ${product.name} (${variantLabel(variation)}) left in stock.`,
+          `Only ${variation.stockQuantity} of ${product.name} (${variantLabel(variation) || "standard"}) left in stock.`,
           409,
         );
       }
 
       return {
         productId,
-        variationId,
+        variationId: variation.id,
         quantity,
         name: product.name,
         sku: variation.sku,
