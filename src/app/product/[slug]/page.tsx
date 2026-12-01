@@ -6,6 +6,12 @@ import { CheckCircle2, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductConfigurator } from "@/components/product-configurator";
 import { SITE_URL } from "@/lib/env";
+import {
+  breadcrumbJsonLd,
+  productMetaDescription,
+  productPageTitle,
+  toJsonLd,
+} from "@/lib/seo";
 import { getProductBySlug, getProducts } from "@/lib/woocommerce";
 import type { Product } from "@/lib/types";
 
@@ -20,29 +26,50 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: "Product not found" };
-  const title = product.seoTitle ?? `Refurbished ${product.name} – from £${Math.floor(product.priceRange.min)}`;
+  if (!product) return { title: "Product not found", robots: { index: false } };
+
+  const title = productPageTitle(product);
+  const description = productMetaDescription(product);
+  const ogImage = product.images[0];
+
   return {
-    title: { absolute: product.seoTitle ?? `${title} | TechStairs` },
-    description: product.shortDescription,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { title, description: product.shortDescription, images: product.images.slice(0, 1) },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `/product/${product.slug}`,
+      images: ogImage ? [{ url: ogImage, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ogImage ? [ogImage] : undefined,
+    },
   };
 }
 
 function productJsonLd(product: Product) {
   const url = `${SITE_URL}/product/${product.slug}`;
   const prices = product.variations.map((v) => v.price);
+  const images = product.images.map((src) =>
+    src.startsWith("http") ? src : `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`,
+  );
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.shortDescription,
     sku: product.sku,
+    mpn: product.sku,
     brand: { "@type": "Brand", name: product.brand },
     category: product.categoryName,
     url,
-    ...(product.images.length ? { image: product.images } : {}),
+    ...(images.length ? { image: images } : {}),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "GBP",
@@ -61,7 +88,7 @@ function productJsonLd(product: Product) {
         itemCondition: "https://schema.org/RefurbishedCondition",
         availability: v.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         url,
-        seller: { "@type": "Organization", name: "TechStairs" },
+        seller: { "@type": "Organization", name: "TechStairs", url: SITE_URL },
         hasMerchantReturnPolicy: {
           "@type": "MerchantReturnPolicy",
           applicableCountry: "GB",
@@ -84,15 +111,17 @@ async function ProductDetails({ params }: Pick<PageProps<"/product/[slug]">, "pa
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
-  // Canonicalise eBay-style long slugs onto the shorter uploaded product slug.
+  // Canonicalise mismatched URL slugs onto the product's canonical slug.
   if (product.slug !== slug) redirect(`/product/${product.slug}`);
 
   const related = (await getProducts(product.categorySlug)).filter((p) => p.id !== product.id).slice(0, 4);
-  const jsonLd = JSON.stringify(productJsonLd(product)).replace(/</g, "\\u003c");
+  const productLd = toJsonLd(productJsonLd(product));
+  const breadcrumbLd = toJsonLd(breadcrumbJsonLd(product));
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbLd }} />
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-sm text-slate-500">
         <Link href="/" className="hover:text-slate-900">Home</Link>
         <ChevronRight className="size-4" aria-hidden />

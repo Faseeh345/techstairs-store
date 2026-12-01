@@ -165,7 +165,14 @@ export function ProductConfigurator({ product }: { product: Product }) {
                         : "border-slate-200 hover:border-slate-400"
                     }`}
                   >
-                    <Image src={src} alt="" fill unoptimized sizes="64px" className="object-cover" />
+                    <Image
+                      src={src}
+                      alt={`${product.name} photo ${index + 1}`}
+                      fill
+                      unoptimized
+                      sizes="64px"
+                      className="object-cover"
+                    />
                   </button>
                 );
               })}

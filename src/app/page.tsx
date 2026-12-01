@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -18,6 +19,19 @@ import { TrustBadgeRow } from "@/components/trust-badges";
 import { formatGBP } from "@/lib/format";
 import { CONDITIONS, GRADING } from "@/lib/grading";
 import { getCatalog } from "@/lib/woocommerce";
+
+export const metadata: Metadata = {
+  title: { absolute: "TechStairs – Refurbished Laptops & Phones | 12-Month Warranty" },
+  description:
+    "Shop UK-refurbished laptops and phones with a 12-month warranty and 90-day free returns. Every device is tested across 40+ checkpoints and securely data-wiped.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "TechStairs – Refurbished Laptops & Phones | 12-Month Warranty",
+    description:
+      "Shop UK-refurbished laptops and phones with a 12-month warranty and 90-day free returns.",
+    url: "/",
+  },
+};
 
 const CATEGORY_TILES = [
   { slug: "laptops", name: "Laptops", blurb: "MacBook, ThinkPad, XPS", icon: Laptop },
