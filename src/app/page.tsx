@@ -14,6 +14,8 @@ import {
   Tablet,
 } from "lucide-react";
 import { CatalogGrid, CatalogGridView } from "@/components/catalog-grid";
+import { cheapestVariation } from "@/components/product-card";
+import { ProductMedia } from "@/components/product-media";
 import { DeviceArt } from "@/components/device-art";
 import { TrustBadgeRow } from "@/components/trust-badges";
 import { formatGBP } from "@/lib/format";
@@ -51,6 +53,11 @@ export default async function HomePage() {
   const minLaptopPrice = Math.min(
     ...catalog.products.filter((p) => p.categorySlug === "laptops").map((p) => p.priceRange.min),
   );
+  // Hero spotlight: a live, in-stock laptop with photos (featured listings first).
+  const topPick = catalog.products
+    .filter((p) => p.categorySlug === "laptops" && p.images.length > 0 && p.variations.some((v) => v.inStock))
+    .sort((a, b) => Number(b.featured) - Number(a.featured))[0];
+  const topPickVariation = topPick ? cheapestVariation(topPick) : undefined;
 
   return (
     <>
@@ -100,14 +107,34 @@ export default async function HomePage() {
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 shadow-xl shadow-slate-200/60">
-              <DeviceArt category="laptops" color="Space Grey" className="w-full" label="Refurbished MacBook Pro" />
-              <div className="mt-4 flex items-center justify-between rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Today&apos;s top pick</p>
-                  <p className="font-display font-bold text-slate-950">MacBook Pro 14&quot; M3</p>
-                </div>
-                <span className="rounded-full bg-brand-600 px-3 py-1 text-sm font-bold text-white">Pristine</span>
-              </div>
+              {topPick && topPickVariation ? (
+                <Link href={`/product/${topPick.slug}`} className="block">
+                  <div className="relative aspect-[4/3] w-full">
+                    <ProductMedia
+                      src={topPickVariation.image ?? topPick.images[0]}
+                      alt={topPick.name}
+                      category={topPick.categorySlug}
+                      className="h-full w-full"
+                      priority
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                    />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Today&apos;s top pick</p>
+                      <p className="truncate font-display font-bold text-slate-950">{topPick.name}</p>
+                      <p className="text-sm text-slate-600">
+                        {formatGBP(topPickVariation.price, { whole: true })} · {topPickVariation.attributes.condition}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-brand-600 px-3 py-1 text-sm font-bold text-white">
+                      {topPickVariation.attributes.condition}
+                    </span>
+                  </div>
+                </Link>
+              ) : (
+                <DeviceArt category="laptops" color="Silver" className="w-full" label="Refurbished laptop" />
+              )}
             </div>
             <div className="absolute -left-3 top-8 hidden rounded-2xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-200 sm:block">
               <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
