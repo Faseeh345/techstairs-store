@@ -1,6 +1,6 @@
 {
   "source": "woocommerce",
-  "generatedAt": "2026-11-30T20:22:51.486Z",
+  "generatedAt": "2026-12-01T22:14:14.934Z",
   "categories": [
     {
       "id": 21,
@@ -97,7 +97,18 @@
       ],
       "ram": "16GB",
       "seoTitle": "Refurbished Microsoft Surface 5 i5 12th gen 16 256 Touchscre",
-      "images": [],
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/faf7379b-3cfb-4b14-a4b5-b9a17b0c7477-1.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_110356-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_110408-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_110807-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_111110-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_111204-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/b596dcf0-caa3-4b37-83c1-950b48c5e77e-1.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/44e66199-0e5a-4cc7-aea6-7febe0391f1c-1.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_105546-1-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_111008-1-scaled.jpg"
+      ],
       "attributeOptions": {
         "storage": [
           "256GB"
@@ -123,7 +134,7 @@
             "condition": "Good"
           },
           "batteryHealth": null,
-          "image": null
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/faf7379b-3cfb-4b14-a4b5-b9a17b0c7477-1.webp"
         }
       ],
       "priceRange": {
@@ -153,7 +164,17 @@
       ],
       "ram": "16GB",
       "seoTitle": "Refurbished HP ZBook Firefly 14 G8 i7-1165G7 Mobile Workstat",
-      "images": [],
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/d2650be6-d1e2-45c5-a6a9-441557a9b826.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/7c65e381-b583-467e-948a-2a7b1e1b75b7.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/424db5a7-42e7-41f3-ba03-396877f76f4c.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_135153-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_135422-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_135544-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_135622-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_135646-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/de6a6583-b073-480b-bc17-74ff5795ff3f.webp"
+      ],
       "attributeOptions": {
         "storage": [
           "256GB"
@@ -179,7 +200,7 @@
             "condition": "Good"
           },
           "batteryHealth": null,
-          "image": null
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/d2650be6-d1e2-45c5-a6a9-441557a9b826.webp"
         }
       ],
       "priceRange": {
@@ -209,7 +230,18 @@
       ],
       "ram": "8GB",
       "seoTitle": "Refurbished HP 840 G8 i5 11th Gen 8 256 | Original Charger |",
-      "images": [],
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/4a6eb874-201d-4514-af19-f60917823a7b.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/4a6eb874-201d-4514-af19-f60917823a7b-1.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/71add5f4-e90d-4519-bf62-983345ac445a.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/8078881a-bdfc-4914-b27f-d1ef7305fc0b.webp",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_122301-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_122514-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_122658-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_122720-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/20261123_122743-scaled.jpg",
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/11/e33620d9-9821-4169-b8ea-8e8f1db3f4a6.webp"
+      ],
       "attributeOptions": {
         "storage": [
           "256GB"
@@ -227,7 +259,7 @@
           "sku": "TS-HP-ELITEBOOK-840-G8-256GB-STANDARD-GOOD",
           "price": 250,
           "compareAtPrice": null,
-          "stockQuantity": 16,
+          "stockQuantity": 15,
           "inStock": true,
           "attributes": {
             "storage": "256GB",
@@ -235,7 +267,7 @@
             "condition": "Good"
           },
           "batteryHealth": null,
-          "image": null
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/11/4a6eb874-201d-4514-af19-f60917823a7b.webp"
         }
       ],
       "priceRange": {
