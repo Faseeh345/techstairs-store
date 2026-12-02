@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-slate-950 text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
-          <Logo inverted />
+          <Logo variant="footer" />
           <p className="text-sm text-slate-400">
             Professionally refurbished laptops, phones and tablets. Tested in the UK, backed by a 12-month warranty.
           </p>

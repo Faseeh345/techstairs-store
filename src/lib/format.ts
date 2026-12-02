@@ -14,6 +14,13 @@ export function toPence(amount: number) {
   return Math.round(amount * 100);
 }
 
+/** Whole-number percent off when the crossed-out price is higher than the selling price. */
+export function discountPercent(price: number, compareAt: number | null | undefined) {
+  if (!compareAt || compareAt <= price) return null;
+  const percent = Math.round((1 - price / compareAt) * 100);
+  return percent > 0 ? percent : null;
+}
+
 export const COLOR_SWATCHES: Record<string, string> = {
   "space black": "#1f2125",
   "space grey": "#5b5e63",

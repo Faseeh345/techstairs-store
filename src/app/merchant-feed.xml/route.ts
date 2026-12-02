@@ -45,7 +45,16 @@ function itemXml(product: Product, variation: ProductVariation, hasVariants: boo
     image ? tag("image_link", image) : "",
     ...additional.map((src) => tag("additional_image_link", src)),
     tag("availability", variation.inStock ? "in_stock" : "out_of_stock"),
-    tag("price", `${variation.price.toFixed(2)} GBP`),
+    tag(
+      "price",
+      `${(variation.compareAtPrice && variation.compareAtPrice > variation.price
+        ? variation.compareAtPrice
+        : variation.price
+      ).toFixed(2)} GBP`,
+    ),
+    variation.compareAtPrice && variation.compareAtPrice > variation.price
+      ? tag("sale_price", `${variation.price.toFixed(2)} GBP`)
+      : "",
     tag("condition", "refurbished"),
     tag("brand", product.brand || "TechStairs"),
     tag("google_product_category", GOOGLE_CATEGORY),

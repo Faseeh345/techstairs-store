@@ -15,10 +15,11 @@ import {
 } from "lucide-react";
 import { CatalogGrid, CatalogGridView } from "@/components/catalog-grid";
 import { cheapestVariation } from "@/components/product-card";
-import { ProductMedia } from "@/components/product-media";
+import { ProductGallery } from "@/components/product-gallery";
+import { productGalleryImages } from "@/lib/gallery";
 import { DeviceArt } from "@/components/device-art";
 import { TrustBadgeRow } from "@/components/trust-badges";
-import { formatGBP } from "@/lib/format";
+import { discountPercent, formatGBP } from "@/lib/format";
 import { CONDITIONS, GRADING } from "@/lib/grading";
 import { getCatalog } from "@/lib/woocommerce";
 
@@ -58,6 +59,9 @@ export default async function HomePage() {
     .filter((p) => p.categorySlug === "laptops" && p.images.length > 0 && p.variations.some((v) => v.inStock))
     .sort((a, b) => Number(b.featured) - Number(a.featured))[0];
   const topPickVariation = topPick ? cheapestVariation(topPick) : undefined;
+  const topPickOffer = topPickVariation
+    ? discountPercent(topPickVariation.price, topPickVariation.compareAtPrice)
+    : null;
 
   return (
     <>
@@ -109,12 +113,13 @@ export default async function HomePage() {
             <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 shadow-xl shadow-slate-200/60">
               {topPick && topPickVariation ? (
                 <Link href={`/product/${topPick.slug}`} className="block">
-                  <div className="relative aspect-[4/3] w-full">
-                    <ProductMedia
-                      src={topPickVariation.image ?? topPick.images[0]}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <ProductGallery
+                      images={productGalleryImages(topPick, topPickVariation.image)}
                       alt={topPick.name}
                       category={topPick.categorySlug}
-                      className="h-full w-full"
+                      color={topPickVariation.attributes.color}
+                      className="absolute inset-0"
                       priority
                       sizes="(min-width: 1024px) 40vw, 100vw"
                     />
@@ -124,11 +129,18 @@ export default async function HomePage() {
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Today&apos;s top pick</p>
                       <p className="truncate font-display font-bold text-slate-950">{topPick.name}</p>
                       <p className="text-sm text-slate-600">
-                        {formatGBP(topPickVariation.price, { whole: true })} · {topPickVariation.attributes.condition}
+                        {formatGBP(topPickVariation.price, { whole: true })}
+                        {topPickVariation.compareAtPrice ? (
+                          <span className="ml-2 text-slate-400 line-through">
+                            {formatGBP(topPickVariation.compareAtPrice, { whole: true })} new
+                          </span>
+                        ) : (
+                          ` · ${topPickVariation.attributes.condition}`
+                        )}
                       </p>
                     </div>
                     <span className="shrink-0 rounded-full bg-brand-600 px-3 py-1 text-sm font-bold text-white">
-                      {topPickVariation.attributes.condition}
+                      {topPickOffer ? `${topPickOffer}% off` : topPickVariation.attributes.condition}
                     </span>
                   </div>
                 </Link>

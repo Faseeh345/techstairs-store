@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { formatGBP } from "@/lib/format";
+import { discountPercent, formatGBP } from "@/lib/format";
 import { productSpecChips } from "@/lib/product-specs";
 import type { Product } from "@/lib/types";
-import { ProductMedia } from "./product-media";
+import { productGalleryImages } from "@/lib/gallery";
+import { ProductGallery } from "./product-gallery";
 
 export function cheapestVariation(product: Product) {
   const inStock = product.variations.filter((v) => v.inStock);
@@ -14,33 +15,31 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   const variation = cheapestVariation(product);
   const soldOut = !product.variations.some((v) => v.inStock);
   const specs = productSpecChips(product, variation);
-  const saving =
-    variation?.compareAtPrice && variation.compareAtPrice > variation.price
-      ? Math.round((1 - variation.price / variation.compareAtPrice) * 100)
-      : null;
+  const images = productGalleryImages(product, variation?.image);
+  const saving = variation ? discountPercent(variation.price, variation.compareAtPrice) : null;
 
   return (
     <Link
       href={`/product/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg hover:shadow-slate-200/70"
     >
-      <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-b from-slate-50 to-slate-100/60 p-6">
-        <ProductMedia
-          src={variation?.image ?? product.images[0]}
+      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100/60">
+        <ProductGallery
+          images={images}
           alt={product.name}
           category={product.categorySlug}
           color={variation?.attributes.color}
-          className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
+          className="absolute inset-0"
           priority={priority}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         />
         {saving !== null && saving > 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
             Save {saving}%
           </span>
         )}
         {soldOut && (
-          <span className="absolute right-3 top-3 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="absolute right-3 top-3 z-10 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white">
             Sold out
           </span>
         )}

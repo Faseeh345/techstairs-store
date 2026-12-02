@@ -14,28 +14,13 @@ import {
   ShieldCheck,
   ShoppingBag,
 } from "lucide-react";
-import { batteryNote, formatGBP, swatchFor } from "@/lib/format";
+import { batteryNote, discountPercent, formatGBP, swatchFor } from "@/lib/format";
 import { GRADING, isCondition } from "@/lib/grading";
 import { formatStorageLabel, productSpecChips } from "@/lib/product-specs";
 import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS, type AttributeKey, type Product, type ProductVariation } from "@/lib/types";
 import { useCart } from "./cart/cart-provider";
-import { ProductMedia } from "./product-media";
-
-function uniqueImages(product: Product) {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const src of product.images) {
-    if (!src || seen.has(src)) continue;
-    seen.add(src);
-    out.push(src);
-  }
-  for (const v of product.variations) {
-    if (!v.image || seen.has(v.image)) continue;
-    seen.add(v.image);
-    out.push(v.image);
-  }
-  return out;
-}
+import { productGalleryImages } from "@/lib/gallery";
+import { ProductGallery } from "./product-gallery";
 
 type Selection = Record<AttributeKey, string>;
 
@@ -69,7 +54,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const { addItem } = useCart();
   const [selection, setSelection] = useState<Selection>(() => ({ ...initialVariation(product).attributes }));
   const [notice, setNotice] = useState<string | null>(null);
-  const gallery = useMemo(() => uniqueImages(product), [product]);
+  const gallery = useMemo(() => productGalleryImages(product), [product]);
   const [activeImage, setActiveImage] = useState<string | null>(
     () => initialVariation(product).image ?? gallery[0] ?? null,
   );
@@ -118,7 +103,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const inStockAlternative = alternative?.inStock && alternative.id !== variation?.id ? alternative : null;
 
   const price = variation?.price ?? null;
-  const saving = variation?.compareAtPrice && price ? variation.compareAtPrice - price : 0;
+  const saving = price !== null ? discountPercent(price, variation?.compareAtPrice) : null;
   const lowStock = variation?.inStock && variation.stockQuantity !== null && variation.stockQuantity <= 3;
   const grade = isCondition(selection.condition) ? GRADING[selection.condition] : null;
   const specs = productSpecChips(product, variation);
@@ -178,24 +163,22 @@ export function ProductConfigurator({ product }: { product: Product }) {
               })}
             </div>
           )}
-          <div className="relative grid min-w-0 flex-1 aspect-square place-items-center rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-6 sm:p-10">
-            <ProductMedia
-              src={mainImage}
+          <div className="relative min-w-0 flex-1 aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-100">
+            <ProductGallery
+              images={gallery}
               alt={`${product.name} in ${selection.color}`}
               category={product.categorySlug}
               color={selection.color}
-              className="h-full w-full"
+              className="absolute inset-0"
               priority
               sizes="(min-width: 1024px) 45vw, 100vw"
+              activeIndex={Math.max(0, gallery.indexOf(mainImage ?? ""))}
+              onActiveIndexChange={(index) => setActiveImage(gallery[index] ?? null)}
+              enableKeyboard
             />
-            <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
+            <span className="absolute left-4 top-4 z-10 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200">
               {selection.condition} condition
             </span>
-            {gallery.length > 1 && (
-              <span className="absolute bottom-4 right-4 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
-                {Math.max(1, gallery.indexOf(mainImage ?? "") + 1)} / {gallery.length}
-              </span>
-            )}
           </div>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -237,9 +220,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
             {variation?.compareAtPrice && (
               <span className="pb-1 text-sm text-slate-400 line-through">{formatGBP(variation.compareAtPrice)} new</span>
             )}
-            {saving > 0 && (
+            {saving !== null && (
               <span className="mb-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-bold text-brand-800">
-                Save {formatGBP(saving, { whole: true })}
+                {saving}% off
               </span>
             )}
           </div>
