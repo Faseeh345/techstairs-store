@@ -49,6 +49,10 @@ export interface Product {
   variations: ProductVariation[];
   priceRange: { min: number; max: number };
   featured: boolean;
+  /** eBay listing id for the same laptop, when it is also sold on the TechStairs eBay store. */
+  ebayItemId?: string | null;
+  /** How many eBay members are watching the matching eBay listing (synced from eBay). */
+  ebayWatchers?: number | null;
 }
 
 export interface Catalog {

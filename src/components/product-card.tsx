@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { Eye, ShieldCheck } from "lucide-react";
 import { discountPercent, formatGBP } from "@/lib/format";
 import { productSpecChips } from "@/lib/product-specs";
 import type { Product } from "@/lib/types";
 import { productGalleryImages } from "@/lib/gallery";
+import { FavouriteButton } from "./favourite-button";
 import { ProductGallery } from "./product-gallery";
 
 export function cheapestVariation(product: Product) {
@@ -33,16 +34,23 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           priority={priority}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
         />
-        {saving !== null && saving > 0 && (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
-            Save {saving}%
+        {soldOut ? (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">
+            Sold
           </span>
+        ) : (
+          saving !== null &&
+          saving > 0 && (
+            <span className="absolute left-3 top-3 z-10 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-bold text-white">
+              Save {saving}%
+            </span>
+          )
         )}
-        {soldOut && (
-          <span className="absolute right-3 top-3 z-10 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white">
-            Sold out
-          </span>
-        )}
+        <FavouriteButton
+          productId={product.id}
+          productName={product.name}
+          className="absolute right-3 top-3 z-20"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">{product.brand}</span>
@@ -60,6 +68,18 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               </span>
             ))}
           </div>
+        )}
+        {soldOut ? (
+          <p className="text-xs font-semibold text-amber-700">Sold – will restock</p>
+        ) : (
+          product.ebayWatchers !== null &&
+          product.ebayWatchers !== undefined &&
+          product.ebayWatchers > 0 && (
+            <p className="flex items-center gap-1 text-xs font-medium text-slate-500">
+              <Eye className="size-3.5" aria-hidden />
+              {product.ebayWatchers} watching on eBay
+            </p>
+          )
         )}
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>

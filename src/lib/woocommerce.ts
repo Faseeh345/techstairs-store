@@ -407,6 +407,7 @@ function mapProduct(raw: WCProduct, rawVariations: WCVariation[]): Product | nul
   const description = stripTags(raw.description).split(/\n+/).map((s) => s.trim()).filter(Boolean);
   const ram = extractRam(raw);
   const highlights = parseHighlights(meta(raw.meta_data, "ts_highlights"));
+  const ebayItemId = meta(raw.meta_data, "ebay_item_id");
   const productBase = {
     ram,
     categorySlug: category.slug,
@@ -432,6 +433,8 @@ function mapProduct(raw: WCProduct, rawVariations: WCVariation[]): Product | nul
     variations,
     priceRange: { min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0 },
     featured: raw.featured,
+    ebayItemId: ebayItemId ? String(ebayItemId) : null,
+    ebayWatchers: toNumber(meta(raw.meta_data, "ebay_watchers")),
   };
 }
 

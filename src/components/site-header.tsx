@@ -2,6 +2,7 @@ import Link from "next/link";
 import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { CartButton } from "./cart/cart-button";
 import { Logo } from "./logo";
+import { SavedLink } from "./saved-link";
 
 export const NAV_CATEGORIES = [
   { slug: "laptops", name: "Laptops" },
@@ -49,6 +50,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <SavedLink />
           <CartButton />
         </div>
       </div>

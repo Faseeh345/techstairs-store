@@ -7,6 +7,7 @@ import {
   BatteryFull,
   BatteryMedium,
   Check,
+  Eye,
   Info,
   PackageCheck,
   PackageX,
@@ -19,6 +20,7 @@ import { GRADING, isCondition } from "@/lib/grading";
 import { formatStorageLabel, productSpecChips } from "@/lib/product-specs";
 import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS, type AttributeKey, type Product, type ProductVariation } from "@/lib/types";
 import { useCart } from "./cart/cart-provider";
+import { FavouriteButton } from "./favourite-button";
 import { productGalleryImages } from "@/lib/gallery";
 import { ProductGallery } from "./product-gallery";
 
@@ -107,6 +109,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const lowStock = variation?.inStock && variation.stockQuantity !== null && variation.stockQuantity <= 3;
   const grade = isCondition(selection.condition) ? GRADING[selection.condition] : null;
   const specs = productSpecChips(product, variation);
+  const allSold = !product.variations.some((v) => v.inStock);
+  const watchers = product.ebayWatchers ?? 0;
 
   const addToBasket = () => {
     if (!variation?.inStock) return;
@@ -210,9 +214,24 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </ul>
           )}
           <p className="mt-3 text-slate-600">{product.shortDescription}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <FavouriteButton productId={product.id} productName={product.name} variant="inline" />
+            {watchers > 0 && !allSold && (
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600">
+                <Eye className="size-4" aria-hidden />
+                {watchers} {watchers === 1 ? "person is" : "people are"} watching this on eBay
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5" aria-live="polite">
+          {allSold && (
+            <p className="mb-4 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white">
+              <PackageX className="size-5 shrink-0" aria-hidden />
+              Sold – this laptop will be restocked. Save it to find it again.
+            </p>
+          )}
           <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
             <span className="font-display text-4xl font-extrabold tracking-tight text-slate-950" data-testid="price">
               {price !== null ? formatGBP(price) : "—"}
@@ -245,7 +264,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
               ) : (
                 <>
                   <PackageX className="mt-0.5 size-4 shrink-0 text-red-600" aria-hidden />
-                  <span className="font-medium text-red-700">Sold out in this configuration</span>
+                  <span className="font-medium text-red-700">
+                    {allSold ? "Sold – will restock" : "Sold out in this configuration"}
+                  </span>
                 </>
               )}
             </div>
@@ -347,7 +368,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
           >
             <ShoppingBag className="size-5" aria-hidden />
-            {variation?.inStock ? "Add to basket" : "Unavailable"}
+            {variation?.inStock ? "Add to basket" : allSold ? "Sold" : "Unavailable"}
           </button>
           {inStockAlternative && (
             <button
@@ -379,7 +400,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           className="flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white disabled:bg-slate-300"
         >
           <ShoppingBag className="size-4" aria-hidden />
-          {variation?.inStock ? "Add to basket" : "Unavailable"}
+          {variation?.inStock ? "Add to basket" : allSold ? "Sold" : "Unavailable"}
         </button>
       </div>
     </div>

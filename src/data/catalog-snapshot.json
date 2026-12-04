@@ -1,15 +1,75 @@
 {
   "source": "woocommerce",
-  "generatedAt": "2026-12-04T10:55:51.407Z",
+  "generatedAt": "2026-12-04T11:51:54.451Z",
   "categories": [
     {
       "id": 21,
       "slug": "laptops",
       "name": "Laptops",
-      "count": 8
+      "count": 9
     }
   ],
   "products": [
+    {
+      "id": 124,
+      "slug": "hp-elitebook-840-g8-i7-11th-16gb-512-ssd-grade-a-charger-included",
+      "sku": "TS-HP-ELITEBOOK-840-G8-I7-512GB",
+      "name": "HP EliteBook 840 G8 i7 11th 16GB 512 SSD Grade A Charger Included",
+      "brand": "HP",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "Sold out &#8211; will restock. This laptop has sold on our eBay store and will be back in stock when the next unit is ready. A professionally refurbished HP EliteBook 840 G8 i7 11th 16GB 512 SSD Grade A Charger Included with 16GB RAM and 512GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.",
+      "description": [
+        "A professionally refurbished HP EliteBook 840 G8 i7 11th 16GB 512 SSD Grade A Charger Included with 16GB RAM and 512GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns. 16GB RAM 512GB SSD Pristine cosmetic condition – fully functional Battery health certified above 80% 12-month warranty and 90-day free returns Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [
+        "16GB RAM",
+        "512GB SSD",
+        "Pristine cosmetic condition – fully functional",
+        "Battery health certified above 80%",
+        "12-month warranty and 90-day free returns"
+      ],
+      "ram": "16GB",
+      "seoTitle": "Refurbished HP EliteBook 840 G8 i7 11th 16GB 512 SSD Grade A",
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-6.jpg"
+      ],
+      "attributeOptions": {
+        "storage": [
+          "512GB"
+        ],
+        "color": [
+          "Silver"
+        ],
+        "condition": [
+          "Pristine"
+        ]
+      },
+      "variations": [
+        {
+          "id": 126,
+          "sku": "TS-HP-ELITEBOOK-840-G8-I7-512GB-512GB-SILVER-PRISTINE",
+          "price": 349,
+          "compareAtPrice": null,
+          "stockQuantity": 0,
+          "inStock": false,
+          "attributes": {
+            "storage": "512GB",
+            "color": "Silver",
+            "condition": "Pristine"
+          },
+          "batteryHealth": null,
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-7.jpg"
+        }
+      ],
+      "priceRange": {
+        "min": 349,
+        "max": 349
+      },
+      "featured": false,
+      "ebayItemId": "307299363974",
+      "ebayWatchers": 0
+    },
     {
       "id": 120,
       "slug": "lenovo-thinkpad-t490s-core-i5-8th-gen-8gb-256gb-ssd-original-charger",
@@ -50,7 +110,7 @@
           "id": 122,
           "sku": "TS-LENOVO-THINKPAD-T490S-256GB-BLACK-GOOD",
           "price": 199,
-          "compareAtPrice": null,
+          "compareAtPrice": 250,
           "stockQuantity": 1,
           "inStock": true,
           "attributes": {
@@ -66,7 +126,9 @@
         "min": 199,
         "max": 199
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307315095585",
+      "ebayWatchers": 0
     },
     {
       "id": 116,
@@ -108,7 +170,7 @@
           "id": 118,
           "sku": "TS-LENOVO-THINKPAD-T480S-256GB-BLACK-GOOD",
           "price": 199,
-          "compareAtPrice": null,
+          "compareAtPrice": 250,
           "stockQuantity": 1,
           "inStock": true,
           "attributes": {
@@ -124,7 +186,9 @@
         "min": 199,
         "max": 199
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307313984759",
+      "ebayWatchers": 0
     },
     {
       "id": 112,
@@ -182,7 +246,9 @@
         "min": 270,
         "max": 270
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307315114991",
+      "ebayWatchers": 0
     },
     {
       "id": 37,
@@ -232,7 +298,7 @@
           "id": 38,
           "sku": "TS-LENOVO-THINKPAD-X1-CARBON-GEN-9-256GB-STANDARD-GOOD",
           "price": 550,
-          "compareAtPrice": null,
+          "compareAtPrice": 999,
           "stockQuantity": 1,
           "inStock": true,
           "attributes": {
@@ -248,7 +314,9 @@
         "min": 550,
         "max": 550
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307307541996",
+      "ebayWatchers": 2
     },
     {
       "id": 35,
@@ -299,7 +367,7 @@
           "id": 36,
           "sku": "TS-MICROSOFT-SURFACE-LAPTOP-5-256GB-STANDARD-GOOD",
           "price": 497,
-          "compareAtPrice": null,
+          "compareAtPrice": 900,
           "stockQuantity": 1,
           "inStock": true,
           "attributes": {
@@ -315,7 +383,9 @@
         "min": 497,
         "max": 497
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307307167264",
+      "ebayWatchers": 0
     },
     {
       "id": 33,
@@ -365,7 +435,7 @@
           "id": 34,
           "sku": "TS-HP-ZBOOK-FIREFLY-14-G8-256GB-STANDARD-GOOD",
           "price": 330,
-          "compareAtPrice": null,
+          "compareAtPrice": 750,
           "stockQuantity": 1,
           "inStock": true,
           "attributes": {
@@ -381,7 +451,9 @@
         "min": 330,
         "max": 330
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307306814398",
+      "ebayWatchers": 0
     },
     {
       "id": 31,
@@ -432,8 +504,8 @@
           "id": 32,
           "sku": "TS-HP-ELITEBOOK-840-G8-256GB-STANDARD-GOOD",
           "price": 250,
-          "compareAtPrice": null,
-          "stockQuantity": 15,
+          "compareAtPrice": 450,
+          "stockQuantity": 16,
           "inStock": true,
           "attributes": {
             "storage": "256GB",
@@ -448,7 +520,9 @@
         "min": 250,
         "max": 250
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307303246874",
+      "ebayWatchers": 2
     },
     {
       "id": 29,
@@ -497,8 +571,8 @@
           "id": 79,
           "sku": "TS-DELL-LATITUDE-5420-256GB-STANDARD-GOOD",
           "price": 250,
-          "compareAtPrice": null,
-          "stockQuantity": 1,
+          "compareAtPrice": 450,
+          "stockQuantity": 20,
           "inStock": true,
           "attributes": {
             "storage": "256GB",
@@ -513,7 +587,9 @@
         "min": 250,
         "max": 250
       },
-      "featured": false
+      "featured": false,
+      "ebayItemId": "307299080735",
+      "ebayWatchers": 1
     }
   ]
 }

@@ -52,6 +52,12 @@ function meta(list, ...keys) {
   return undefined;
 }
 
+/** "Was" price: explicit meta, otherwise the WooCommerce regular price when it is above the selling price. */
+function compareAtFor(raw, price) {
+  const regular = toNumber(raw.regular_price);
+  return toNumber(meta(raw.meta_data, "compare_at_price", "new_price")) ?? (regular && regular > price ? regular : null);
+}
+
 function attrKey(attr) {
   const name = (attr.slug || attr.name || "").toLowerCase().replace(/^pa_/, "");
   if (name.startsWith("storage") || name === "capacity") return "storage";
@@ -62,6 +68,7 @@ function attrKey(attr) {
 
 function mapSimple(raw) {
   const price = toNumber(raw.price) ?? toNumber(raw.regular_price) ?? 0;
+  const compareAt = compareAtFor(raw, price);
   const attributes = { storage: "Standard", color: "Standard", condition: "Good" };
   for (const attr of raw.attributes || []) {
     const keyName = attrKey(attr);
@@ -72,7 +79,7 @@ function mapSimple(raw) {
     id: raw.id,
     sku: raw.sku || String(raw.id),
     price,
-    compareAtPrice: null,
+    compareAtPrice: compareAt,
     stockQuantity: typeof raw.stock_quantity === "number" ? raw.stock_quantity : null,
     inStock: raw.stock_status !== "outofstock" && raw.purchasable !== false,
     attributes,
@@ -88,11 +95,12 @@ function mapVariation(raw, parent) {
     if (keyName && attr.option) attributes[keyName] = attr.option;
   }
   const price = toNumber(raw.price) ?? toNumber(raw.regular_price) ?? 0;
+  const compareAt = compareAtFor(raw, price);
   return {
     id: raw.id,
     sku: raw.sku || `${parent.sku}-${raw.id}`,
     price,
-    compareAtPrice: null,
+    compareAtPrice: compareAt,
     stockQuantity: typeof raw.stock_quantity === "number" ? raw.stock_quantity : null,
     inStock: raw.stock_status !== "outofstock" && raw.purchasable !== false && raw.status === "publish",
     attributes,
@@ -194,6 +202,8 @@ function mapProduct(raw, variations) {
     variations: vars,
     priceRange: { min: prices.length ? Math.min(...prices) : 0, max: prices.length ? Math.max(...prices) : 0 },
     featured: !!raw.featured,
+    ebayItemId: meta(raw.meta_data, "ebay_item_id") ? String(meta(raw.meta_data, "ebay_item_id")) : null,
+    ebayWatchers: toNumber(meta(raw.meta_data, "ebay_watchers")),
   };
 }
 
