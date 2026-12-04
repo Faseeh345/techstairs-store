@@ -1,15 +1,189 @@
 {
   "source": "woocommerce",
-  "generatedAt": "2026-12-01T22:14:14.934Z",
+  "generatedAt": "2026-12-04T10:55:51.407Z",
   "categories": [
     {
       "id": 21,
       "slug": "laptops",
       "name": "Laptops",
-      "count": 5
+      "count": 8
     }
   ],
   "products": [
+    {
+      "id": 120,
+      "slug": "lenovo-thinkpad-t490s-core-i5-8th-gen-8gb-256gb-ssd-original-charger",
+      "sku": "TS-LENOVO-THINKPAD-T490S",
+      "name": "Lenovo ThinkPad T490s Core i5 8th Gen 8GB 256GB SSD | Original Charger",
+      "brand": "Lenovo",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "A professionally refurbished Lenovo ThinkPad T490s Core i5 8th Gen 8GB 256GB SSD | Original Charger with 8GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.",
+      "description": [
+        "A professionally refurbished Lenovo ThinkPad T490s Core i5 8th Gen 8GB 256GB SSD | Original Charger with 8GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns. 8GB RAM 256GB SSD Good cosmetic condition – fully functional Battery health certified above 80% 12-month warranty and 90-day free returns Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [
+        "8GB RAM",
+        "256GB SSD",
+        "Good cosmetic condition – fully functional",
+        "Battery health certified above 80%",
+        "12-month warranty and 90-day free returns"
+      ],
+      "ram": "8GB",
+      "seoTitle": "Refurbished Lenovo ThinkPad T490s Core i5 8th Gen 8GB 256GB ",
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-4.jpg"
+      ],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Black"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 122,
+          "sku": "TS-LENOVO-THINKPAD-T490S-256GB-BLACK-GOOD",
+          "price": 199,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Black",
+            "condition": "Good"
+          },
+          "batteryHealth": 80,
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-5.jpg"
+        }
+      ],
+      "priceRange": {
+        "min": 199,
+        "max": 199
+      },
+      "featured": false
+    },
+    {
+      "id": 116,
+      "slug": "lenovo-thinkpad-t480s-core-i5-8th-gen-8gb-256gb-ssd-original-charger",
+      "sku": "TS-LENOVO-THINKPAD-T480S",
+      "name": "Lenovo ThinkPad T480s Core i5 8th Gen 8GB 256GB SSD | Original Charger",
+      "brand": "Lenovo",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "A professionally refurbished Lenovo ThinkPad T480s Core i5 8th Gen 8GB 256GB SSD | Original Charger with 8GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.",
+      "description": [
+        "A professionally refurbished Lenovo ThinkPad T480s Core i5 8th Gen 8GB 256GB SSD | Original Charger with 8GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns. 8GB RAM 256GB SSD Good cosmetic condition – fully functional Battery health certified above 80% 12-month warranty and 90-day free returns Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [
+        "8GB RAM",
+        "256GB SSD",
+        "Good cosmetic condition – fully functional",
+        "Battery health certified above 80%",
+        "12-month warranty and 90-day free returns"
+      ],
+      "ram": "8GB",
+      "seoTitle": "Refurbished Lenovo ThinkPad T480s Core i5 8th Gen 8GB 256GB ",
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-2.jpg"
+      ],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Black"
+        ],
+        "condition": [
+          "Good"
+        ]
+      },
+      "variations": [
+        {
+          "id": 118,
+          "sku": "TS-LENOVO-THINKPAD-T480S-256GB-BLACK-GOOD",
+          "price": 199,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Black",
+            "condition": "Good"
+          },
+          "batteryHealth": 85,
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-3.jpg"
+        }
+      ],
+      "priceRange": {
+        "min": 199,
+        "max": 199
+      },
+      "featured": false
+    },
+    {
+      "id": 112,
+      "slug": "hp-elitebook-840-g8-i5-11th-gen-16-256-original-charger",
+      "sku": "TS-HP-ELITEBOOK-840-G8-16GB",
+      "name": "HP EliteBook 840 G8 i5 11th Gen 16 256 | Original Charger",
+      "brand": "HP",
+      "categorySlug": "laptops",
+      "categoryName": "Laptops",
+      "shortDescription": "A professionally refurbished HP EliteBook 840 G8 i5 11th Gen 16 256 | Original Charger with 16GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns.",
+      "description": [
+        "A professionally refurbished HP EliteBook 840 G8 i5 11th Gen 16 256 | Original Charger with 16GB RAM and 256GB SSD, inspected across 40+ checkpoints and securely data-wiped. Backed by our 12-month warranty and 90-day free returns. 16GB RAM 256GB SSD Pristine cosmetic condition – fully functional Battery health certified above 80% 12-month warranty and 90-day free returns Every device is inspected across 40+ checkpoints, securely data-wiped and backed by a 12-month warranty and 90-day free returns."
+      ],
+      "highlights": [
+        "16GB RAM",
+        "256GB SSD",
+        "Pristine cosmetic condition – fully functional",
+        "Battery health certified above 80%",
+        "12-month warranty and 90-day free returns"
+      ],
+      "ram": "16GB",
+      "seoTitle": "Refurbished HP EliteBook 840 G8 i5 11th Gen 16 256 | Origina",
+      "images": [
+        "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600.jpg"
+      ],
+      "attributeOptions": {
+        "storage": [
+          "256GB"
+        ],
+        "color": [
+          "Silver"
+        ],
+        "condition": [
+          "Pristine"
+        ]
+      },
+      "variations": [
+        {
+          "id": 114,
+          "sku": "TS-HP-ELITEBOOK-840-G8-16GB-256GB-SILVER-PRISTINE",
+          "price": 270,
+          "compareAtPrice": null,
+          "stockQuantity": 1,
+          "inStock": true,
+          "attributes": {
+            "storage": "256GB",
+            "color": "Silver",
+            "condition": "Pristine"
+          },
+          "batteryHealth": 100,
+          "image": "https://api.techstairs.co.uk/wp-content/uploads/2026/12/s-l1600-1.jpg"
+        }
+      ],
+      "priceRange": {
+        "min": 270,
+        "max": 270
+      },
+      "featured": false
+    },
     {
       "id": 37,
       "slug": "lenovo-x1-carbon-gen-9-core-i7-11th-gen-16-256-original-charger-14-inches",
@@ -322,7 +496,7 @@
         {
           "id": 79,
           "sku": "TS-DELL-LATITUDE-5420-256GB-STANDARD-GOOD",
-          "price": 249,
+          "price": 250,
           "compareAtPrice": null,
           "stockQuantity": 1,
           "inStock": true,
@@ -336,8 +510,8 @@
         }
       ],
       "priceRange": {
-        "min": 249,
-        "max": 249
+        "min": 250,
+        "max": 250
       },
       "featured": false
     }
